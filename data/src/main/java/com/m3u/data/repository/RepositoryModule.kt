@@ -10,6 +10,9 @@ import com.m3u.data.repository.playlist.PlaylistRepository
 import com.m3u.data.repository.playlist.PlaylistRepositoryImpl
 import com.m3u.data.repository.programme.ProgrammeRepository
 import com.m3u.data.repository.programme.ProgrammeRepositoryImpl
+import com.m3u.domain.repository.ChannelDomainRepository
+import com.m3u.domain.repository.PlaylistDomainRepository
+import com.m3u.domain.repository.ProgrammeDomainRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -42,4 +45,22 @@ internal interface RepositoryModule {
     fun bindMediaRepository(
         repository: MediaRepositoryImpl
     ): MediaRepository
+
+    @Binds
+    @Singleton
+    fun bindPlaylistDomainRepository(
+        adapter: PlaylistDomainRepositoryAdapter
+    ): PlaylistDomainRepository
+
+    @Binds
+    @Singleton
+    fun bindChannelDomainRepository(
+        adapter: ChannelDomainRepositoryAdapter
+    ): ChannelDomainRepository
+
+    @Binds
+    @Singleton
+    fun bindProgrammeDomainRepository(
+        adapter: ProgrammeDomainRepositoryAdapter
+    ): ProgrammeDomainRepository
 }

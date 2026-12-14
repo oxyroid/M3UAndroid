@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.m3u.kmp.library)
+    alias(libs.plugins.org.jetbrains.kotlin.serialization)
 }
 
 kotlin {
@@ -8,6 +9,7 @@ kotlin {
             api(project(":core:common"))
             api(project(":core:model"))
             implementation(libs.kotlinx.coroutines.core)
+            implementation(libs.kotlinx.serialization.json)
         }
         jvmTest.dependencies {
             implementation(libs.junit)

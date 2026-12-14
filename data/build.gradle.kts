@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.m3u.android.library)
-    alias(libs.plugins.m3u.android.compose)
     alias(libs.plugins.m3u.hilt)
     alias(libs.plugins.org.jetbrains.kotlin.serialization)
 }
@@ -25,6 +24,8 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":parser"))
     implementation(project(":domain"))
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.m3u.extension.api)
     implementation(libs.m3u.extension.annotation)
     ksp(libs.m3u.extension.processor)

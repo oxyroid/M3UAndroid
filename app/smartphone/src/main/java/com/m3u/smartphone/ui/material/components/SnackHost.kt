@@ -34,13 +34,30 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
 import com.m3u.core.wrapper.Message
-import com.m3u.data.service.collectMessageAsState
+import com.m3u.data.service.MessagerEntryPoint
+import dagger.hilt.android.EntryPointAccessors
 import androidx.compose.material3.Icon
 import com.m3u.smartphone.ui.material.model.LocalDuration
 import com.m3u.smartphone.ui.material.model.LocalSpacing
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
+
+@Composable
+private fun collectMessageAsState(): State<Message> {
+    val context = LocalContext.current
+    return remember {
+        val applicationContext = context.applicationContext ?: throw IllegalStateException()
+        EntryPointAccessors
+            .fromApplication<MessagerEntryPoint>(applicationContext)
+            .messager
+            .message
+    }
+        .collectAsState()
+}
 
 @Composable
 fun SnackHost(
