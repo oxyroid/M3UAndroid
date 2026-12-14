@@ -21,6 +21,10 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    implementation(project(":core:common"))
+    implementation(project(":core:model"))
+    implementation(project(":parser"))
+    implementation(project(":domain"))
     implementation(libs.m3u.extension.api)
     implementation(libs.m3u.extension.annotation)
     ksp(libs.m3u.extension.processor)
