@@ -12,6 +12,7 @@
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
+**/build/
 /captures
 .externalNativeBuild
 .cxx
@@ -20,3 +21,4 @@ jks.txt
 *.jks
 /sample/
 /.kotlin
+**/.kotlin/

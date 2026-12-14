@@ -22,7 +22,14 @@ include(
 //    ":app:tv",
     ":app:extension",
 )
-include(":core", ":core:foundation", ":core:extension")
+include(
+    ":core",
+    ":core:common",
+    ":core:model",
+    ":core:foundation",
+    ":core:extension",
+)
+include(":parser")
 include(":data")
 include(
     ":business:foryou",

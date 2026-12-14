@@ -17,7 +17,6 @@ class M3uKmpLibraryConventionPlugin : Plugin<Project> {
                 }
                 compilerOptions {
                     freeCompilerArgs.add("-Xexpect-actual-classes")
-                    optIn.add("kotlinx.coroutines.ExperimentalCoroutinesApi")
                 }
             }
         }
