@@ -1,7 +1,6 @@
 plugins {
-    alias(libs.plugins.com.android.library)
-    alias(libs.plugins.org.jetbrains.kotlin.android)
-    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.m3u.android.library)
+    alias(libs.plugins.m3u.android.compose)
     alias(libs.plugins.com.google.devtools.ksp)
     id("kotlin-parcelize")
 }
@@ -11,8 +10,6 @@ android {
 }
 
 dependencies {
-    // compose
-    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.material.icons.extended)

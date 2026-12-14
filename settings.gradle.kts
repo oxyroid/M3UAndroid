@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         gradlePluginPortal()
         google()
@@ -19,7 +20,7 @@ rootProject.name = "M3U"
 include(
     ":app:smartphone",
 //    ":app:tv",
-    ":app:extension"
+    ":app:extension",
 )
 include(":core", ":core:foundation", ":core:extension")
 include(":data")
@@ -34,10 +35,10 @@ include(
 )
 include(
     ":baselineprofile:smartphone",
-//    ":baselineprofile:tv"
+//    ":baselineprofile:tv",
 )
 include(":i18n")
 include(
     ":lint:annotation",
-    ":lint:processor"
+    ":lint:processor",
 )

@@ -4,7 +4,7 @@ androidx-core-splashscreen = "1.2.0"
 androidx-appcompat = "1.7.1"
 androidx-activity = "1.12.3"
 androidx-lifecycle = "2.10.0"
-androidx-compose-bom = "2026.01.01"
+androidx-compose-bom = "2026.06.01"
 androidx-compose-material3-adaptive = "1.2.0"
 androidx-constraintlayout-compose = "1.1.1"
 androidx-navigation = "2.9.7"
@@ -15,19 +15,21 @@ androidx-work = "2.11.1"
 androidx-room = "2.8.4"
 androidx-startup = "1.2.0"
 androidx-paging = "3.4.0"
+androidx-datastore = "1.1.7"
 
 auto-annotations = "1.1.1"
 auto-ksp = "1.2.0"
 glance = "1.1.1"
 google-accompanist = "0.37.3"
-google-dagger = "2.58" # 2.59 requires AGP9+
+google-dagger = "2.59.2"
 
-haze = "1.7.1"
+haze = "1.7.2"
 io-coil = "2.7.0"
 kotlinpoet = "2.2.0"
 kotlinx-serialization-json = "1.10.0"
 kotlinx-serialization-converter-retrofit = "1.0.0"
 kotlinx-datetime = "0.7.1"
+kotlinx-coroutines = "1.10.2"
 
 chucker = "4.3.0"
 logback = "3.0.0"
@@ -40,15 +42,16 @@ squareup-retrofit2 = "3.0.0"
 squareup-leakcanary = "2.14"
 squareup-wire = "5.5.0"
 
-kotlin = "2.3.0"
-android-gradle-plugin = "8.9.3"
-kotlin-symbol-processor = "2.3.5"
+kotlin = "2.4.10"
+android-gradle-plugin = "9.1.1"
+kotlin-symbol-processor = "2.3.10"
 
+junit = "4.13.2"
 androidx-test-ext-junit = "1.3.0"
 espresso-core = "3.7.0"
 com-google-android-material = "1.13.0"
 androidx-test-uiautomator = "2.3.0"
-androidx-benchmark = "1.4.1"
+androidx-benchmark = "1.5.0-alpha07"
 androidx-graphics-shapes = "1.1.0"
 
 minabox = "1.10.0"
@@ -60,10 +63,18 @@ acra = "5.13.1"
 timber = "5.0.1"
 
 [libraries]
+# Build logic gradle plugins
+android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "android-gradle-plugin" }
+kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+compose-gradlePlugin = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
+ksp-gradlePlugin = { group = "com.google.devtools.ksp", name = "com.google.devtools.ksp.gradle.plugin", version.ref = "kotlin-symbol-processor" }
+hilt-gradlePlugin = { group = "com.google.dagger", name = "hilt-android-gradle-plugin", version.ref = "google-dagger" }
+
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidx-core" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "androidx-core-splashscreen" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "androidx-appcompat" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "androidx-activity" }
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "androidx-datastore" }
 
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
@@ -149,6 +160,8 @@ ktor-server-cors = { group = "io.ktor", name = "ktor-server-cors", version.ref =
 ktor-server-content-negotiation = { group = "io.ktor", name = "ktor-server-content-negotiation", version.ref = "ktor-server" }
 ktor-serialization-kotlinx-json = { group = "io.ktor", name = "ktor-serialization-kotlinx-json", version.ref = "ktor-server" }
 
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinx-coroutines" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization-json" }
 kotlinx-serialization-coverter-retrofit = { group = "com.jakewharton.retrofit", name = "retrofit2-kotlinx-serialization-converter", version.ref = "kotlinx-serialization-converter-retrofit" }
 
@@ -161,6 +174,7 @@ io-coil-kt-compose = { group = "io.coil-kt", name = "coil-compose", version.ref 
 
 airbnb-lottie-compose = { group = "com.airbnb.android", name = "lottie-compose", version.ref = "lottie-compose" }
 
+junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
 androidx-test-espresso-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso-core" }
 androidx-test-uiautomator-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "androidx-test-uiautomator" }
@@ -190,10 +204,18 @@ com-android-application = { id = "com.android.application", version.ref = "andro
 com-android-library = { id = "com.android.library", version.ref = "android-gradle-plugin" }
 com-android-test = { id = "com.android.test", version.ref = "android-gradle-plugin" }
 org-jetbrains-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-org-jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+org-jetbrains-kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 org-jetbrains-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 androidx-baselineprofile = { id = "androidx.baselineprofile", version.ref = "androidx-benchmark" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 com-google-dagger-hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "google-dagger" }
 com-google-devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "kotlin-symbol-processor" }
 com-squareup-wire = { id = "com.squareup.wire", version.ref = "squareup-wire" }
+
+# Project convention plugins
+m3u-android-application = { id = "m3u.android.application" }
+m3u-android-library = { id = "m3u.android.library" }
+m3u-android-compose = { id = "m3u.android.compose" }
+m3u-hilt = { id = "m3u.hilt" }
+m3u-jvm-library = { id = "m3u.jvm.library" }
+m3u-kmp-library = { id = "m3u.kmp.library" }

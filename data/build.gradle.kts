@@ -1,11 +1,10 @@
 plugins {
-    alias(libs.plugins.com.android.library)
-    alias(libs.plugins.com.google.dagger.hilt.android)
-    alias(libs.plugins.com.google.devtools.ksp)
-    alias(libs.plugins.org.jetbrains.kotlin.android)
+    alias(libs.plugins.m3u.android.library)
+    alias(libs.plugins.m3u.android.compose)
+    alias(libs.plugins.m3u.hilt)
     alias(libs.plugins.org.jetbrains.kotlin.serialization)
-    alias(libs.plugins.compose.compiler)
 }
+
 android {
     namespace = "com.m3u.data"
     ksp {
@@ -13,7 +12,6 @@ android {
         arg("ksp.incremental", "true")
     }
     buildFeatures {
-        compose = true
         buildConfig = true
     }
     packaging {
@@ -42,8 +40,6 @@ dependencies {
 
     implementation(libs.io.coil.kt)
 
-    implementation(libs.google.dagger.hilt)
-    ksp(libs.google.dagger.hilt.compiler)
     ksp(libs.androidx.hilt.compiler)
 
     implementation(libs.squareup.retrofit2)

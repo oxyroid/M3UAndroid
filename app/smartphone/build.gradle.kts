@@ -1,24 +1,18 @@
 plugins {
-    alias(libs.plugins.com.android.application)
-    alias(libs.plugins.org.jetbrains.kotlin.android)
-    alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.com.google.dagger.hilt.android)
-    alias(libs.plugins.com.google.devtools.ksp)
+    alias(libs.plugins.m3u.android.application)
+    alias(libs.plugins.m3u.android.compose)
+    alias(libs.plugins.m3u.hilt)
     alias(libs.plugins.androidx.baselineprofile)
     id("kotlin-parcelize")
 }
 
 android {
     namespace = "com.m3u.smartphone"
-    compileSdk = 36
     defaultConfig {
         applicationId = "com.m3u.smartphone"
-        minSdk = 26
         targetSdk = 33
         versionCode = 145
         versionName = "1.15.1"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {
         release {
@@ -39,7 +33,6 @@ android {
             )
         }
     }
-    aaptOptions.cruncherEnabled = false
     splits {
         abi {
             val benchmark = project
@@ -64,24 +57,11 @@ android {
             isUniversalApk = true
         }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
     buildFeatures {
-        compose = true
         buildConfig = true
     }
     packaging {
         resources.excludes += "META-INF/**"
-    }
-    applicationVariants.all {
-        outputs
-            .map { it as com.android.build.gradle.internal.api.ApkVariantOutputImpl }
-            .forEach { output ->
-                val abi = output.getFilter("ABI") ?: "universal"
-                output.outputFileName = "${versionName}_$abi.apk"
-            }
     }
 }
 
@@ -129,13 +109,10 @@ dependencies {
     // work
     implementation(libs.androidx.work.runtime.ktx)
     // dagger
-    implementation(libs.google.dagger.hilt)
-    ksp(libs.google.dagger.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
     ksp(libs.androidx.hilt.compiler)
     implementation(libs.androidx.hilt.work)
     // compose
-    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.foundation.layout)
     implementation(libs.androidx.compose.material.icons.extended)

@@ -1,17 +1,13 @@
 plugins {
-    alias(libs.plugins.com.android.library)
-    alias(libs.plugins.org.jetbrains.kotlin.android)
+    alias(libs.plugins.m3u.android.library)
+    alias(libs.plugins.m3u.android.compose)
     alias(libs.plugins.org.jetbrains.kotlin.serialization)
-    alias(libs.plugins.compose.compiler)
     alias(libs.plugins.com.google.devtools.ksp)
     id("kotlin-parcelize")
 }
 
 android {
     namespace = "com.m3u.core"
-    buildFeatures {
-        compose = true
-    }
 }
 
 dependencies {
@@ -28,8 +24,6 @@ dependencies {
     implementation(libs.google.dagger.hilt)
     ksp(libs.google.dagger.hilt.compiler)
 
-    implementation(libs.kotlinx.serialization.json)
-
     api(libs.kotlinx.datetime)
 
     api(libs.androidx.paging.runtime.ktx)
@@ -37,5 +31,5 @@ dependencies {
 
     api(libs.timber)
 
-    api("androidx.datastore:datastore-preferences:1.1.7")
+    api(libs.androidx.datastore.preferences)
 }

@@ -3,7 +3,6 @@
 import com.android.build.api.dsl.ManagedVirtualDevice
 
 plugins {
-    alias(libs.plugins.org.jetbrains.kotlin.android)
     alias(libs.plugins.androidx.baselineprofile)
     alias(libs.plugins.com.android.test)
 }
@@ -31,12 +30,9 @@ android {
             systemImageSource = "aosp"
         }
     }
-    // Note that your module name may have different name
     targetProjectPath = ":app:smartphone"
 }
 
-// This is the configuration block for the Baseline Profile plugin.
-// You can specify to run the generators on a managed devices or connected devices.
 baselineProfile {
     managedDevices += "Pixel5Api31"
     useConnectedDevices = false
