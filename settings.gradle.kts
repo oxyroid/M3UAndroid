@@ -30,6 +30,12 @@ include(
     ":core:extension",
 )
 include(":parser")
+include(":domain")
+include(
+    ":extension:api",
+    ":extension:runtime",
+    ":extension:host",
+)
 include(":data")
 include(
     ":business:foryou",
