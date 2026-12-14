@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.m3u.android.library)
+    alias(libs.plugins.m3u.hilt)
 }
 
 android {
