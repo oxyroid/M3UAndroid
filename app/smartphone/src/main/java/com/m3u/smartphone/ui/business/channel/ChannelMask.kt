@@ -498,7 +498,7 @@ fun ChannelMask(
                 LaunchedEffect(autoRotating) {
                     if (autoRotating) {
                         helper.screenOrientation =
-                            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                     }
                 }
                 if (screenRotating && !autoRotating) {
@@ -506,10 +506,8 @@ fun ChannelMask(
                         state = maskState,
                         icon = Icons.Rounded.ScreenRotationAlt,
                         onClick = {
-                            helper.screenOrientation = when (helper.screenOrientation) {
-                                ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE -> ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-                                else -> ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-                            }
+                            helper.screenOrientation =
+                                ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                         },
                         contentDescription = stringResource(string.feat_channel_tooltip_screen_rotating)
                     )

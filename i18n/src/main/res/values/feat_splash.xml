@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feat_splash_brand_title" translatable="false">ROYAL Pro</string>
+    <string name="feat_splash_brand_tagline">Premium IPTV Experience</string>
+    <string name="feat_splash_device_tv">TV</string>
+    <string name="feat_splash_device_amazon">FIRE TV</string>
+    <string name="feat_splash_device_tablet">TABLET</string>
+    <string name="feat_splash_device_mobile">MOBILE</string>
+    <string name="feat_splash_mac_label">MAC Address</string>
+    <string name="feat_splash_device_key_label">Device Key</string>
+    <string name="feat_splash_mac_value">MAC Address: %1$s</string>
+    <string name="feat_splash_device_key_value">Device Key: %1$s</string>
+
+    <string name="feat_splash_stage_identity">Preparing device identity…</string>
+    <string name="feat_splash_stage_auth">Connecting to Royal Pro server…</string>
+    <string name="feat_splash_stage_subscription">Checking subscription status…</string>
+    <string name="feat_splash_stage_sync">Syncing playlist…</string>
+    <string name="feat_splash_stage_sync_count">Syncing playlist (%1$d channels)…</string>
+    <string name="feat_splash_stage_ready">Launching player…</string>
+    <string name="feat_splash_progress_percent">%1$d%%</string>
+
+    <string name="feat_splash_action_continue">Continue</string>
+    <string name="feat_splash_action_reload">Reload</string>
+    <string name="feat_splash_action_open_website">Open Website</string>
+    <string name="feat_splash_action_contact_telegram">Telegram Support</string>
+    <string name="feat_splash_action_manage_playlists">Manage Playlists</string>
+    <string name="feat_splash_action_exit">Exit App</string>
+    <string name="feat_splash_action_cancel">Cancel</string>
+    <string name="feat_splash_action_retry">Retry</string>
+    <string name="feat_splash_action_yes">Yes</string>
+    <string name="feat_splash_action_no">No</string>
+    <string name="feat_splash_portal_hint">Activation portal: %1$s</string>
+    <string name="feat_splash_telegram_hint">Support: %1$s</string>
+    <string name="feat_splash_network_error_title">Connection Error</string>
+    <string name="feat_splash_network_error_desc">Unable to reach Royal Pro servers. Check your internet connection, reload, or manage local playlists.</string>
+    <string name="feat_splash_playlist_failed">Playlist is not working. Please select or add another source.</string>
+
+    <string name="feat_splash_change_playlist_title">Playlist &amp; Portal Manager</string>
+    <string name="feat_splash_change_playlist_subtitle">Upload playlists at %1$s using your MAC Address &amp; Device Key, or add a source directly.</string>
+    <string name="feat_splash_section_server_portals">Server Portals &amp; Playlists</string>
+    <string name="feat_splash_section_local_playlists">Saved Local Playlists</string>
+    <string name="feat_splash_empty_portals">No playlists assigned yet. Activate or upload on %1$s and press Reload, or add a source below.</string>
+    <string name="feat_splash_action_open_home">Open Home</string>
+    <string name="feat_splash_action_activate_source">Load &amp; Watch</string>
+    <string name="feat_splash_action_add_source">Add Source</string>
+    <string name="feat_splash_badge_active">ACTIVE</string>
+    <string name="feat_splash_source_m3u">M3U</string>
+    <string name="feat_splash_source_xtream">XTREAM</string>
+    <string name="feat_splash_source_stalker">STALKER</string>
+    <string name="feat_splash_field_name">Playlist Name</string>
+    <string name="feat_splash_field_m3u_url">M3U / M3U8 URL</string>
+    <string name="feat_splash_field_server_url">Server URL (http://host:port)</string>
+    <string name="feat_splash_field_username">Username</string>
+    <string name="feat_splash_field_password">Password</string>
+    <string name="feat_splash_field_portal_url">Stalker Portal URL (http://host/c/)</string>
+    <string name="feat_splash_field_stalker_mac">Stalker MAC Address</string>
+    <string name="feat_splash_action_save_and_connect">Save &amp; Connect</string>
+    <string name="feat_splash_error_invalid_input">Please fill in all required fields with a valid URL.</string>
+
+    <string name="feat_splash_stalker_ready_title">Stalker Portal Configured</string>
+    <string name="feat_splash_stalker_ready_desc">Portal credentials are saved and ready for the Stalker engine module (Phase 2).</string>
+    <string name="feat_splash_stalker_portal_url_value">Portal URL: %1$s</string>
+    <string name="feat_splash_stalker_mac_value">Portal MAC: %1$s</string>
+    <string name="feat_splash_action_switch_playlist">Switch Playlist / Portal</string>
+</resources>
