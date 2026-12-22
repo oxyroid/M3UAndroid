@@ -82,6 +82,8 @@ fun SmartphoneRoyalLiveScreen(
     onDismissSortDialog: () -> Unit,
     onApplySort: (RoyalLiveSortOption) -> Unit,
     onReleasePlayer: () -> Unit,
+    onOpenSearch: () -> Unit = {},
+    onOpenCatchUp: (Channel?) -> Unit = {},
 ) {
     DisposableEffect(Unit) {
         onDispose { onReleasePlayer() }
@@ -386,6 +388,10 @@ fun SmartphoneRoyalLiveScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 MobileLiveSmallButton(
+                                    label = stringResource(string.feat_royal_live_catch_up),
+                                    onClick = { onOpenCatchUp(state.selectedChannel) },
+                                )
+                                MobileLiveSmallButton(
                                     label = stringResource(string.feat_royal_live_fullscreen),
                                     onClick = onEnterFullscreen,
                                 )
@@ -404,6 +410,10 @@ fun SmartphoneRoyalLiveScreen(
                                 MobileLiveSmallButton(
                                     label = stringResource(string.feat_royal_live_sort),
                                     onClick = onOpenSortDialog,
+                                )
+                                MobileLiveSmallButton(
+                                    label = stringResource(string.feat_royal_search_title),
+                                    onClick = onOpenSearch,
                                 )
                             }
                         }

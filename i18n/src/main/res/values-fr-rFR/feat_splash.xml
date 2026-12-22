@@ -103,4 +103,48 @@
     <string name="feat_royal_live_sort_fav">Favoris d’abord</string>
     <string name="feat_royal_live_ok">OK</string>
     <string name="feat_royal_live_cancel">Annuler</string>
+
+    <string name="feat_royal_settings_title">Paramètres</string>
+    <string name="feat_royal_settings_parent_control">Contrôle parental</string>
+    <string name="feat_royal_settings_language">Changer de langue</string>
+    <string name="feat_royal_settings_stream_format">Format du flux direct</string>
+    <string name="feat_royal_settings_external_player">Lecteur externe</string>
+    <string name="feat_royal_settings_auto_refresh">Actualisation automatique</string>
+    <string name="feat_royal_settings_time_format">Format de l’heure</string>
+    <string name="feat_royal_settings_subtitle">Paramètres des sous-titres</string>
+    <string name="feat_royal_settings_hide_categories">Masquer des catégories</string>
+    <string name="feat_royal_settings_clear_history">Effacer l’historique</string>
+    <string name="feat_royal_settings_device_type">Type d’appareil</string>
+    <string name="feat_royal_settings_update">Vérifier les mises à jour</string>
+    <string name="feat_royal_settings_pin_hint">Code PIN (0000 par défaut)</string>
+    <string name="feat_royal_settings_enabled">Activé</string>
+    <string name="feat_royal_settings_disabled">Désactivé</string>
+    <string name="feat_royal_settings_subtitle_size">Taille des sous-titres</string>
+    <string name="feat_royal_settings_subtitle_color">Couleur du texte</string>
+    <string name="feat_royal_settings_subtitle_bg">Couleur de fond</string>
+
+    <string name="feat_royal_vod_play">Lire</string>
+    <string name="feat_royal_vod_resume">Reprendre</string>
+    <string name="feat_royal_vod_trailer">Bande-annonce</string>
+    <string name="feat_royal_vod_external">Lecteur externe</string>
+    <string name="feat_royal_vod_episodes">Saisons et épisodes</string>
+    <string name="feat_royal_vod_cast">Distribution</string>
+    <string name="feat_royal_vod_empty_movies">Aucun film disponible dans cette playlist</string>
+    <string name="feat_royal_vod_empty_series">Aucune série disponible dans cette playlist</string>
+    <string name="feat_royal_vod_empty_episodes">Aucun épisode trouvé pour cette série</string>
+    <string name="feat_royal_vod_loading_episodes">Chargement des épisodes…</string>
+    <string name="feat_royal_vod_audio_track">Piste audio</string>
+    <string name="feat_royal_vod_subtitle_track">Sous-titres</string>
+    <string name="feat_royal_vod_speed">Vitesse de lecture</string>
+    <string name="feat_royal_vod_off">Désactivé</string>
+
+    <string name="feat_royal_search_title">Rechercher</string>
+    <string name="feat_royal_search_placeholder">Rechercher TV, Films, Séries…</string>
+    <string name="feat_royal_search_live">Chaînes en direct</string>
+    <string name="feat_royal_search_empty">Aucun résultat trouvé</string>
+
+    <string name="feat_royal_catchup_title">Replay</string>
+    <string name="feat_royal_catchup_empty">Aucun programme replay disponible</string>
+    <string name="feat_royal_sport_title">Sports</string>
+    <string name="feat_royal_categories_title">Catégories</string>
 </resources>

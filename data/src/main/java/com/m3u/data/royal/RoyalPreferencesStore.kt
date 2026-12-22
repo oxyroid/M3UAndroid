@@ -4,13 +4,18 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import com.m3u.core.foundation.royal.AppInfoModel
+import com.m3u.core.foundation.royal.ROYAL_DEFAULT_SPORT_URL
 import com.m3u.core.foundation.royal.ROYAL_DEFAULT_SUBTITLE_URL
 import com.m3u.core.foundation.royal.RoyalAuthResponse
 import com.m3u.core.foundation.royal.RoyalDeviceFormFactor
 import com.m3u.core.foundation.royal.RoyalDeviceIdentity
+import com.m3u.core.foundation.royal.RoyalExternalPlayerOption
 import com.m3u.core.foundation.royal.RoyalIdentityGenerator
 import com.m3u.core.foundation.royal.RoyalJsonParser
+import com.m3u.core.foundation.royal.RoyalResumePoint
 import com.m3u.core.foundation.royal.RoyalServerNotice
+import com.m3u.core.foundation.royal.RoyalSettingsState
+import com.m3u.core.foundation.royal.RoyalStreamFormat
 import com.m3u.core.foundation.royal.StalkerPortalConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.util.Locale
@@ -31,6 +36,9 @@ class RoyalPreferencesStore @Inject constructor(
 
     private val _identityFlow = MutableStateFlow(resolveOrCreateDeviceIdentity())
     val identityFlow: StateFlow<RoyalDeviceIdentity> = _identityFlow.asStateFlow()
+
+    private val _settingsFlow = MutableStateFlow(readSettingsState())
+    val settingsFlow: StateFlow<RoyalSettingsState> = _settingsFlow.asStateFlow()
 
     fun ensureDeviceIdentity(): RoyalDeviceIdentity =
         resolveOrCreateDeviceIdentity().also { identity ->
@@ -204,6 +212,73 @@ class RoyalPreferencesStore @Inject constructor(
         RoyalDeviceFormFactor.fromStorageValue(prefs.getString(KEY_DEVICE_FORM_FACTOR, null))
             ?: deviceDetector.detectFormFactor()
 
+    fun readSettingsState(): RoyalSettingsState = RoyalSettingsState(
+        parentControlEnabled = prefs.getBoolean(KEY_PARENT_CONTROL_ENABLED, false),
+        parentControlPin = prefs.getString(KEY_PARENT_CONTROL_PIN, null)?.ifBlank { "0000" } ?: "0000",
+        languageCode = getLanguageCode(),
+        streamFormat = RoyalStreamFormat.fromStorageValue(prefs.getString(KEY_STREAM_FORMAT, null)),
+        externalPlayer = RoyalExternalPlayerOption.fromStorageValue(prefs.getString(KEY_EXTERNAL_PLAYER, null)),
+        autoRefreshPlaylist = prefs.getBoolean(KEY_AUTO_REFRESH_PLAYLIST, true),
+        use24HourTime = prefs.getBoolean(KEY_TIME_FORMAT_24H, true),
+        subtitleTextSizeSp = prefs.getInt(KEY_SUBTITLE_TEXT_SIZE, 18).coerceIn(12, 34),
+        subtitleTextColorHex = prefs.getString(KEY_SUBTITLE_TEXT_COLOR, null)?.ifBlank { "#ffffff" } ?: "#ffffff",
+        subtitleBackgroundColorHex = prefs.getString(KEY_SUBTITLE_BG_COLOR, null)?.ifBlank { "#80000000" }
+            ?: "#80000000",
+        deviceFormFactor = getStoredFormFactor(),
+        sportUrl = prefs.getString(KEY_SPORT_URL, null)?.ifBlank { ROYAL_DEFAULT_SPORT_URL }
+            ?: ROYAL_DEFAULT_SPORT_URL,
+    )
+
+    fun updateSettings(transform: (RoyalSettingsState) -> RoyalSettingsState): RoyalSettingsState {
+        val updated = transform(_settingsFlow.value)
+        prefs.edit {
+            putBoolean(KEY_PARENT_CONTROL_ENABLED, updated.parentControlEnabled)
+            putString(KEY_PARENT_CONTROL_PIN, updated.parentControlPin.ifBlank { "0000" })
+            putString(KEY_LANGUAGE_CODE, updated.languageCode)
+            putString(KEY_STREAM_FORMAT, updated.streamFormat.storageValue)
+            putString(KEY_EXTERNAL_PLAYER, updated.externalPlayer.storageValue)
+            putBoolean(KEY_AUTO_REFRESH_PLAYLIST, updated.autoRefreshPlaylist)
+            putBoolean(KEY_TIME_FORMAT_24H, updated.use24HourTime)
+            putInt(KEY_SUBTITLE_TEXT_SIZE, updated.subtitleTextSizeSp.coerceIn(12, 34))
+            putString(KEY_SUBTITLE_TEXT_COLOR, updated.subtitleTextColorHex)
+            putString(KEY_SUBTITLE_BG_COLOR, updated.subtitleBackgroundColorHex)
+            putString(KEY_DEVICE_FORM_FACTOR, updated.deviceFormFactor.storageValue)
+            putString(KEY_SPORT_URL, updated.sportUrl.ifBlank { ROYAL_DEFAULT_SPORT_URL })
+        }
+        _settingsFlow.value = updated
+        return updated
+    }
+
+    fun saveResumePoint(point: RoyalResumePoint) {
+        if (point.mediaKey.isBlank()) return
+        val key = "$KEY_RESUME_PREFIX${point.mediaKey.hashCode()}"
+        prefs.edit {
+            putString(key, "${point.positionMs}|${point.seasonPos}|${point.episodePos}")
+        }
+    }
+
+    fun readResumePoint(mediaKey: String): RoyalResumePoint? {
+        if (mediaKey.isBlank()) return null
+        val raw = prefs.getString("$KEY_RESUME_PREFIX${mediaKey.hashCode()}", null) ?: return null
+        val parts = raw.split('|')
+        val position = parts.getOrNull(0)?.toLongOrNull() ?: return null
+        if (position <= 0L) return null
+        return RoyalResumePoint(
+            mediaKey = mediaKey,
+            positionMs = position,
+            seasonPos = parts.getOrNull(1)?.toIntOrNull() ?: 0,
+            episodePos = parts.getOrNull(2)?.toIntOrNull() ?: 0,
+        )
+    }
+
+    fun clearAllResumePoints() {
+        val resumeKeys = prefs.all.keys.filter { it.startsWith(KEY_RESUME_PREFIX) }
+        if (resumeKeys.isEmpty()) return
+        prefs.edit {
+            resumeKeys.forEach(::remove)
+        }
+    }
+
     private fun getOrCreateFallbackSeed(): String {
         val existing = prefs.getString(KEY_FALLBACK_DEVICE_SEED, null)?.trim().orEmpty()
         if (existing.isNotEmpty()) return existing
@@ -237,6 +312,17 @@ class RoyalPreferencesStore @Inject constructor(
         const val KEY_IS_M3U = "is_m3u"
         const val KEY_SERVER_URL = "server_url"
         const val KEY_USER_ID = "user_id"
+        const val KEY_PARENT_CONTROL_ENABLED = "parent_control_enabled"
+        const val KEY_PARENT_CONTROL_PIN = "parent_control_pin"
+        const val KEY_STREAM_FORMAT = "live_stream_format"
+        const val KEY_EXTERNAL_PLAYER = "external_player"
+        const val KEY_AUTO_REFRESH_PLAYLIST = "auto_refresh_playlist"
+        const val KEY_TIME_FORMAT_24H = "time_format_24h"
+        const val KEY_SUBTITLE_TEXT_SIZE = "subtitle_text_size"
+        const val KEY_SUBTITLE_TEXT_COLOR = "subtitle_text_color"
+        const val KEY_SUBTITLE_BG_COLOR = "subtitle_bg_color"
+        const val KEY_SPORT_URL = "sport_url"
+        const val KEY_RESUME_PREFIX = "resume_point_"
 
         private const val DEFAULT_PLAYLIST_CACHE_TTL_SECONDS = 6L * 3_600L
     }

@@ -104,4 +104,48 @@
     <string name="feat_royal_live_sort_fav">Favorites First</string>
     <string name="feat_royal_live_ok">OK</string>
     <string name="feat_royal_live_cancel">Cancel</string>
+
+    <string name="feat_royal_settings_title">Settings</string>
+    <string name="feat_royal_settings_parent_control">Parental Control</string>
+    <string name="feat_royal_settings_language">Change Language</string>
+    <string name="feat_royal_settings_stream_format">Live Stream Format</string>
+    <string name="feat_royal_settings_external_player">External Player</string>
+    <string name="feat_royal_settings_auto_refresh">Auto Refresh Playlist</string>
+    <string name="feat_royal_settings_time_format">Time Format</string>
+    <string name="feat_royal_settings_subtitle">Subtitle Settings</string>
+    <string name="feat_royal_settings_hide_categories">Hide Categories</string>
+    <string name="feat_royal_settings_clear_history">Clear Watch History</string>
+    <string name="feat_royal_settings_device_type">Device Type</string>
+    <string name="feat_royal_settings_update">Check for Update</string>
+    <string name="feat_royal_settings_pin_hint">PIN (default 0000)</string>
+    <string name="feat_royal_settings_enabled">Enabled</string>
+    <string name="feat_royal_settings_disabled">Disabled</string>
+    <string name="feat_royal_settings_subtitle_size">Subtitle Size</string>
+    <string name="feat_royal_settings_subtitle_color">Text Color</string>
+    <string name="feat_royal_settings_subtitle_bg">Background Color</string>
+
+    <string name="feat_royal_vod_play">Play</string>
+    <string name="feat_royal_vod_resume">Resume</string>
+    <string name="feat_royal_vod_trailer">Trailer</string>
+    <string name="feat_royal_vod_external">External Player</string>
+    <string name="feat_royal_vod_episodes">Seasons &amp; Episodes</string>
+    <string name="feat_royal_vod_cast">Cast</string>
+    <string name="feat_royal_vod_empty_movies">No movies available in current playlist</string>
+    <string name="feat_royal_vod_empty_series">No series available in current playlist</string>
+    <string name="feat_royal_vod_empty_episodes">No episodes found for this series</string>
+    <string name="feat_royal_vod_loading_episodes">Loading episodes…</string>
+    <string name="feat_royal_vod_audio_track">Audio Track</string>
+    <string name="feat_royal_vod_subtitle_track">Subtitle Track</string>
+    <string name="feat_royal_vod_speed">Playback Speed</string>
+    <string name="feat_royal_vod_off">Off</string>
+
+    <string name="feat_royal_search_title">Search</string>
+    <string name="feat_royal_search_placeholder">Search Live, Movies, Series…</string>
+    <string name="feat_royal_search_live">Live Channels</string>
+    <string name="feat_royal_search_empty">No matching results</string>
+
+    <string name="feat_royal_catchup_title">Catch Up</string>
+    <string name="feat_royal_catchup_empty">No catch-up programmes available</string>
+    <string name="feat_royal_sport_title">Sports</string>
+    <string name="feat_royal_categories_title">Categories</string>
 </resources>
