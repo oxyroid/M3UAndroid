@@ -88,6 +88,8 @@ fun TvRoyalLiveScreen(
     onDismissSortDialog: () -> Unit,
     onApplySort: (RoyalLiveSortOption) -> Unit,
     onReleasePlayer: () -> Unit,
+    onOpenSearch: () -> Unit = {},
+    onOpenCatchUp: (Channel?) -> Unit = {},
 ) {
     DisposableEffect(Unit) {
         onDispose { onReleasePlayer() }
@@ -404,6 +406,10 @@ fun TvRoyalLiveScreen(
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 TvLiveSmallActionButton(
+                                    label = stringResource(string.feat_royal_live_catch_up),
+                                    onClick = { onOpenCatchUp(state.selectedChannel) },
+                                )
+                                TvLiveSmallActionButton(
                                     label = stringResource(string.feat_royal_live_fullscreen),
                                     onClick = onEnterFullscreen,
                                 )
@@ -422,6 +428,10 @@ fun TvRoyalLiveScreen(
                                 TvLiveSmallActionButton(
                                     label = stringResource(string.feat_royal_live_sort),
                                     onClick = onOpenSortDialog,
+                                )
+                                TvLiveSmallActionButton(
+                                    label = stringResource(string.feat_royal_search_title),
+                                    onClick = onOpenSearch,
                                 )
                             }
                         }
