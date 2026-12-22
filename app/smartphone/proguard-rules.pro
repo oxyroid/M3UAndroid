@@ -317,3 +317,11 @@
 -dontwarn com.github.luben.zstd.util.Native
 -dontwarn com.sun.nio.file.SensitivityWatchEventModifier
 -dontwarn org.osgi.annotation.bundle.Export
+
+# Keep Royal Pro smartphone entry points, splash/auth/stalker DI, and ViewModels
+-keep class com.m3u.smartphone.MainActivity { *; }
+-keep class com.m3u.smartphone.ChangePlaylistActivity { *; }
+-keep class com.m3u.smartphone.ui.royal.** { *; }
+-keep class com.m3u.core.foundation.royal.** { *; }
+-keep class com.m3u.data.royal.** { *; }
+-keep class com.m3u.business.playlist.configuration.royal.** { *; }

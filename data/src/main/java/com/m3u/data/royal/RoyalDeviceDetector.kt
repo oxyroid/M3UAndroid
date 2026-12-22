@@ -21,17 +21,17 @@ import javax.inject.Singleton
 class RoyalDeviceDetector @Inject constructor(
     @ApplicationContext private val context: Context,
 ) {
-    fun detectFormFactor(): RoyalDeviceFormFactor {
+    fun detectFormFactor(): RoyalDeviceFormFactor = runCatching {
         val isAmazon = isAmazonFireDevice()
         if (isAmazon) return RoyalDeviceFormFactor.AMAZON_TV
         if (isTelevisionDevice()) return RoyalDeviceFormFactor.TV
         val smallestWidthDp = context.resources.configuration.smallestScreenWidthDp
-        return if (smallestWidthDp >= TABLET_MIN_SMALLEST_WIDTH_DP) {
+        if (smallestWidthDp >= TABLET_MIN_SMALLEST_WIDTH_DP) {
             RoyalDeviceFormFactor.TABLET
         } else {
             RoyalDeviceFormFactor.MOBILE
         }
-    }
+    }.getOrDefault(RoyalDeviceFormFactor.TV)
 
     @SuppressLint("HardwareIds")
     fun readAndroidId(): String = runCatching {
@@ -40,14 +40,16 @@ class RoyalDeviceDetector @Inject constructor(
             .orEmpty()
     }.getOrDefault("")
 
-    fun readDensityLabel(): String = when {
-        context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_LOW -> "ldpi"
-        context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_MEDIUM -> "mdpi"
-        context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_HIGH -> "hdpi"
-        context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_XHIGH -> "xhdpi"
-        context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_XXHIGH -> "xxhdpi"
-        else -> "xxxhdpi"
-    }
+    fun readDensityLabel(): String = runCatching {
+        when {
+            context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_LOW -> "ldpi"
+            context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_MEDIUM -> "mdpi"
+            context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_HIGH -> "hdpi"
+            context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_XHIGH -> "xhdpi"
+            context.resources.displayMetrics.densityDpi <= DisplayMetrics.DENSITY_XXHIGH -> "xxhdpi"
+            else -> "xxxhdpi"
+        }
+    }.getOrDefault("xhdpi")
 
     private fun isAmazonFireDevice(): Boolean {
         val manufacturer = Build.MANUFACTURER.orEmpty().lowercase(Locale.ROOT)

@@ -1,7 +1,6 @@
 package com.m3u.smartphone
 
 import android.content.Intent
-import android.content.pm.ActivityInfo
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,6 +16,7 @@ import com.m3u.business.playlist.configuration.royal.RoyalChangePlaylistViewMode
 import com.m3u.business.playlist.configuration.royal.RoyalRouteTarget
 import com.m3u.core.foundation.royal.StalkerPortalConfig
 import com.m3u.core.foundation.royal.ui.EXTRA_ROYAL_SKIP_SPLASH
+import com.m3u.core.foundation.royal.ui.enforceRoyalLandscape
 import com.m3u.core.foundation.royal.ui.exitApplicationCleanly
 import com.m3u.core.foundation.royal.ui.openExternalUrlSafely
 import com.m3u.smartphone.ui.common.helper.Helper
@@ -32,7 +32,7 @@ class ChangePlaylistActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
-        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        enforceRoyalLandscape(this)
         super.onCreate(savedInstanceState)
         setContent {
             Toolkit(helper = helper, alwaysUseDarkTheme = true) {

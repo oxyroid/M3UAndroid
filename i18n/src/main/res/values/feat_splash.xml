@@ -62,4 +62,11 @@
     <string name="feat_splash_stalker_portal_url_value">Portal URL: %1$s</string>
     <string name="feat_splash_stalker_mac_value">Portal MAC: %1$s</string>
     <string name="feat_splash_action_switch_playlist">Switch Playlist / Portal</string>
+    <string name="feat_splash_crash_guard_title">Debug Crash Guard</string>
+    <string name="feat_splash_crash_guard_subtitle">Captured an uncaught startup/runtime exception in debug mode. Inspect or copy the stacktrace, or continue into Splash / ChangePlaylist.</string>
+    <string name="feat_splash_crash_guard_thread_value">Thread: %1$s</string>
+    <string name="feat_splash_crash_guard_action_copy">Copy Stacktrace</string>
+    <string name="feat_splash_crash_guard_copied">Stacktrace copied to clipboard</string>
+    <string name="feat_splash_crash_guard_action_splash">Continue to Splash</string>
+    <string name="feat_splash_crash_guard_action_playlist">Continue to ChangePlaylist</string>
 </resources>

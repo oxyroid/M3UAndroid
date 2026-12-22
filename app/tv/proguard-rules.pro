@@ -55,3 +55,36 @@
 -dontwarn org.apache.logging.log4j.message.MessageFactory
 -dontwarn org.apache.logging.log4j.spi.ExtendedLogger
 -dontwarn org.apache.logging.log4j.spi.ExtendedLoggerWrapper
+
+# kotlinx.serialization keep rules (aligned with smartphone module for R8 full mode)
+-if @kotlinx.serialization.Serializable class **
+-keepclassmembers class <1> {
+    static <1>$Companion Companion;
+}
+-if @kotlinx.serialization.Serializable class ** {
+    static **$* *;
+}
+-keepclassmembers class <2>$<3> {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-if @kotlinx.serialization.Serializable class ** {
+    public static ** INSTANCE;
+}
+-keepclassmembers class <1> {
+    public static <1> INSTANCE;
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keepattributes RuntimeVisibleAnnotations,AnnotationDefault
+-dontnote kotlinx.serialization.**
+-dontwarn kotlinx.serialization.internal.ClassValueReferences
+-keepclassmembers public class **$$serializer {
+    private ** descriptor;
+}
+
+# Keep Royal Pro TV entry points, splash/auth/stalker DI, and ViewModels
+-keep class com.m3u.tv.MainActivity { *; }
+-keep class com.m3u.tv.ChangePlaylistActivity { *; }
+-keep class com.m3u.tv.royal.** { *; }
+-keep class com.m3u.core.foundation.royal.** { *; }
+-keep class com.m3u.data.royal.** { *; }
+-keep class com.m3u.business.playlist.configuration.royal.** { *; }

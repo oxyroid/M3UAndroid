@@ -61,4 +61,11 @@
     <string name="feat_splash_stalker_portal_url_value">URL du portail : %1$s</string>
     <string name="feat_splash_stalker_mac_value">MAC du portail : %1$s</string>
     <string name="feat_splash_action_switch_playlist">Changer de playlist / portail</string>
+    <string name="feat_splash_crash_guard_title">Protection Crash (Debug)</string>
+    <string name="feat_splash_crash_guard_subtitle">Exception non gérée capturée en mode debug. Copiez la trace d’erreur ou continuez vers Splash / ChangePlaylist.</string>
+    <string name="feat_splash_crash_guard_thread_value">Thread : %1$s</string>
+    <string name="feat_splash_crash_guard_action_copy">Copier la trace</string>
+    <string name="feat_splash_crash_guard_copied">Trace copiée dans le presse-papiers</string>
+    <string name="feat_splash_crash_guard_action_splash">Continuer vers Splash</string>
+    <string name="feat_splash_crash_guard_action_playlist">Continuer vers ChangePlaylist</string>
 </resources>

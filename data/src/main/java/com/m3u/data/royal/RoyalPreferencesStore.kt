@@ -29,10 +29,15 @@ class RoyalPreferencesStore @Inject constructor(
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    private val _identityFlow = MutableStateFlow(ensureDeviceIdentity())
+    private val _identityFlow = MutableStateFlow(resolveOrCreateDeviceIdentity())
     val identityFlow: StateFlow<RoyalDeviceIdentity> = _identityFlow.asStateFlow()
 
-    fun ensureDeviceIdentity(): RoyalDeviceIdentity {
+    fun ensureDeviceIdentity(): RoyalDeviceIdentity =
+        resolveOrCreateDeviceIdentity().also { identity ->
+            _identityFlow.value = identity
+        }
+
+    private fun resolveOrCreateDeviceIdentity(): RoyalDeviceIdentity {
         val rawAndroidId = deviceDetector.readAndroidId()
         val seed = rawAndroidId.ifBlank { getOrCreateFallbackSeed() }
 
@@ -66,15 +71,13 @@ class RoyalPreferencesStore @Inject constructor(
             }
         }
 
-        val identity = RoyalDeviceIdentity(
+        return RoyalDeviceIdentity(
             androidId = seed,
             macAddress = macAddress,
             deviceKey = deviceKey,
             formFactor = formFactor,
             densityLabel = densityLabel,
         )
-        _identityFlow.value = identity
-        return identity
     }
 
     fun getLanguageCode(): String =

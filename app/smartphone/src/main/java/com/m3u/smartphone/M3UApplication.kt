@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.hilt.work.HiltWorkerFactory
 import androidx.work.Configuration
 import androidx.work.WorkManager
+import com.m3u.core.foundation.royal.debug.RoyalDebugCrashGuard
 import com.m3u.data.worker.ExtensionPluginBootstrapWorker
 import com.m3u.data.worker.PersistedUriPermissionCleanupWorker
 import com.m3u.data.worker.ProviderCredentialRecoveryWorker
@@ -31,6 +32,11 @@ class M3UApplication : Application(), Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        RoyalDebugCrashGuard.install(
+            application = this,
+            isDebug = BuildConfig.DEBUG,
+            recoveryActivityClass = MainActivity::class.java,
+        )
         if (BuildConfig.DEBUG) {
             Timber.plant(DebugTree())
         }
