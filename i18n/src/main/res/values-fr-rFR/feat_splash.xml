@@ -68,4 +68,39 @@
     <string name="feat_splash_crash_guard_copied">Trace copiée dans le presse-papiers</string>
     <string name="feat_splash_crash_guard_action_splash">Continuer vers Splash</string>
     <string name="feat_splash_crash_guard_action_playlist">Continuer vers ChangePlaylist</string>
+
+    <string name="feat_royal_home_live">TV en direct</string>
+    <string name="feat_royal_home_movies">Films</string>
+    <string name="feat_royal_home_series">Séries</string>
+    <string name="feat_royal_home_account">Compte</string>
+    <string name="feat_royal_home_change_playlist">Changer de playlist</string>
+    <string name="feat_royal_home_settings">Paramètres</string>
+    <string name="feat_royal_home_reload">Recharger</string>
+    <string name="feat_royal_home_exit">Quitter</string>
+    <string name="feat_royal_home_sports">Sports et Catégories</string>
+    <string name="feat_royal_home_account_state">État du compte</string>
+    <string name="feat_royal_home_expiry_date">Date d’expiration</string>
+    <string name="feat_royal_home_playlist_expiry">Playlist</string>
+    <string name="feat_royal_home_exit_confirm">Voulez-vous vraiment quitter Royal Pro ?</string>
+    <string name="feat_royal_home_yes">Oui</string>
+    <string name="feat_royal_home_no">Non</string>
+
+    <string name="feat_royal_live_home">Accueil</string>
+    <string name="feat_royal_live_back">Retour</string>
+    <string name="feat_royal_live_search_hint">Rechercher des chaînes…</string>
+    <string name="feat_royal_live_add_fav">Ajouter aux favoris</string>
+    <string name="feat_royal_live_remove_fav">Retirer des favoris</string>
+    <string name="feat_royal_live_catch_up">Replay</string>
+    <string name="feat_royal_live_sort">Trier</string>
+    <string name="feat_royal_live_channels_mode">Chaînes</string>
+    <string name="feat_royal_live_fullscreen">Plein écran</string>
+    <string name="feat_royal_live_no_epg">Aucun EPG disponible</string>
+    <string name="feat_royal_live_empty">Aucune chaîne trouvée</string>
+    <string name="feat_royal_live_sort_title">Trier les chaînes</string>
+    <string name="feat_royal_live_sort_default">Par défaut</string>
+    <string name="feat_royal_live_sort_az">A - Z</string>
+    <string name="feat_royal_live_sort_za">Z - A</string>
+    <string name="feat_royal_live_sort_fav">Favoris d’abord</string>
+    <string name="feat_royal_live_ok">OK</string>
+    <string name="feat_royal_live_cancel">Annuler</string>
 </resources>

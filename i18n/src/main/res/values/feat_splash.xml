@@ -69,4 +69,39 @@
     <string name="feat_splash_crash_guard_copied">Stacktrace copied to clipboard</string>
     <string name="feat_splash_crash_guard_action_splash">Continue to Splash</string>
     <string name="feat_splash_crash_guard_action_playlist">Continue to ChangePlaylist</string>
+
+    <string name="feat_royal_home_live">Live TV</string>
+    <string name="feat_royal_home_movies">Movies</string>
+    <string name="feat_royal_home_series">Series</string>
+    <string name="feat_royal_home_account">Account</string>
+    <string name="feat_royal_home_change_playlist">Change Playlist</string>
+    <string name="feat_royal_home_settings">Settings</string>
+    <string name="feat_royal_home_reload">Reload</string>
+    <string name="feat_royal_home_exit">Exit</string>
+    <string name="feat_royal_home_sports">Sports &amp; Categories</string>
+    <string name="feat_royal_home_account_state">Account State</string>
+    <string name="feat_royal_home_expiry_date">Expiry Date</string>
+    <string name="feat_royal_home_playlist_expiry">Playlist</string>
+    <string name="feat_royal_home_exit_confirm">Are you sure you want to exit Royal Pro?</string>
+    <string name="feat_royal_home_yes">Yes</string>
+    <string name="feat_royal_home_no">No</string>
+
+    <string name="feat_royal_live_home">Home</string>
+    <string name="feat_royal_live_back">Back</string>
+    <string name="feat_royal_live_search_hint">Search channels…</string>
+    <string name="feat_royal_live_add_fav">Add to Fav</string>
+    <string name="feat_royal_live_remove_fav">Remove Fav</string>
+    <string name="feat_royal_live_catch_up">Catch up</string>
+    <string name="feat_royal_live_sort">Sort</string>
+    <string name="feat_royal_live_channels_mode">Channels</string>
+    <string name="feat_royal_live_fullscreen">Full Screen</string>
+    <string name="feat_royal_live_no_epg">No EPG available</string>
+    <string name="feat_royal_live_empty">No channels found</string>
+    <string name="feat_royal_live_sort_title">Sort Channels</string>
+    <string name="feat_royal_live_sort_default">Default</string>
+    <string name="feat_royal_live_sort_az">A - Z</string>
+    <string name="feat_royal_live_sort_za">Z - A</string>
+    <string name="feat_royal_live_sort_fav">Favorites First</string>
+    <string name="feat_royal_live_ok">OK</string>
+    <string name="feat_royal_live_cancel">Cancel</string>
 </resources>

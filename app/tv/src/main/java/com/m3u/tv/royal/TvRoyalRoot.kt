@@ -14,6 +14,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.m3u.business.playlist.configuration.royal.RoyalHomeViewModel
+import com.m3u.business.channel.royal.RoyalLiveViewModel
 import com.m3u.business.playlist.configuration.royal.RoyalRouteTarget
 import com.m3u.business.playlist.configuration.royal.RoyalStartupViewModel
 import com.m3u.core.foundation.royal.StalkerPortalConfig
@@ -23,16 +25,87 @@ import com.m3u.i18n.R.string
 import com.m3u.tv.App
 import com.m3u.tv.ChangePlaylistActivity
 
+private enum class TvRoyalDestination {
+    HOME,
+    LIVE,
+    LEGACY_LIBRARY,
+}
+
 @Composable
 fun TvRoyalRoot(
     skipSplash: Boolean,
 ) {
     val context = LocalContext.current
     var enteredHome by remember(skipSplash) { mutableStateOf(skipSplash) }
+    var destination by remember { mutableStateOf(TvRoyalDestination.HOME) }
     var activeStalkerConfig by remember { mutableStateOf<StalkerPortalConfig?>(null) }
 
     if (enteredHome) {
-        App()
+        when (destination) {
+            TvRoyalDestination.HOME -> {
+                val homeViewModel: RoyalHomeViewModel = hiltViewModel()
+                val homeState by homeViewModel.state.collectAsStateWithLifecycle()
+                TvRoyalHomeScreen(
+                    state = homeState,
+                    onOpenLive = { destination = TvRoyalDestination.LIVE },
+                    onOpenMovies = { destination = TvRoyalDestination.LEGACY_LIBRARY },
+                    onOpenSeries = { destination = TvRoyalDestination.LEGACY_LIBRARY },
+                    onOpenSports = { destination = TvRoyalDestination.LIVE },
+                    onOpenChangePlaylist = {
+                        context.startActivity(Intent(context, ChangePlaylistActivity::class.java))
+                        (context as? Activity)?.finish()
+                    },
+                    onOpenSettings = { destination = TvRoyalDestination.LEGACY_LIBRARY },
+                    onOpenAccount = homeViewModel::openAccountDialog,
+                    onDismissAccount = homeViewModel::dismissAccountDialog,
+                    onReload = homeViewModel::reload,
+                    onRequestExit = homeViewModel::openExitDialog,
+                    onDismissExit = homeViewModel::dismissExitDialog,
+                    onConfirmExit = {
+                        homeViewModel.dismissExitDialog()
+                        (context as? Activity)?.let(::exitApplicationCleanly)
+                    },
+                    onStatusMessageShown = homeViewModel::clearStatusMessage,
+                )
+            }
+
+            TvRoyalDestination.LIVE -> {
+                val liveViewModel: RoyalLiveViewModel = hiltViewModel()
+                val liveState by liveViewModel.state.collectAsStateWithLifecycle()
+                val player by liveViewModel.player.collectAsStateWithLifecycle()
+                val isPlaying by liveViewModel.isPlaying.collectAsStateWithLifecycle()
+                TvRoyalLiveScreen(
+                    state = liveState,
+                    player = player,
+                    isPlaying = isPlaying,
+                    onNavigateHome = { destination = TvRoyalDestination.HOME },
+                    onNavigateMovies = { destination = TvRoyalDestination.LEGACY_LIBRARY },
+                    onNavigateSeries = { destination = TvRoyalDestination.LEGACY_LIBRARY },
+                    onSelectCategory = liveViewModel::selectCategory,
+                    onSelectChannel = liveViewModel::selectChannel,
+                    onEnterFullscreen = liveViewModel::enterFullscreen,
+                    onExitFullscreen = liveViewModel::exitFullscreen,
+                    onToggleChannelsOnly = liveViewModel::toggleChannelsOnlyMode,
+                    onPlayNext = liveViewModel::playNextChannel,
+                    onPlayPrevious = liveViewModel::playPreviousChannel,
+                    onTogglePlayPause = liveViewModel::togglePlayPause,
+                    onSeekBy = liveViewModel::seekBy,
+                    onToggleFavorite = liveViewModel::toggleFavorite,
+                    onSearchQueryChange = liveViewModel::updateSearchQuery,
+                    onOpenSortDialog = liveViewModel::openSortDialog,
+                    onDismissSortDialog = liveViewModel::dismissSortDialog,
+                    onApplySort = liveViewModel::applySort,
+                    onReleasePlayer = liveViewModel::releasePlayer,
+                )
+            }
+
+            TvRoyalDestination.LEGACY_LIBRARY -> {
+                BackHandler(enabled = true) {
+                    destination = TvRoyalDestination.HOME
+                }
+                App()
+            }
+        }
         return
     }
 
@@ -46,6 +119,7 @@ fun TvRoyalRoot(
             },
             onOpenHome = {
                 activeStalkerConfig = null
+                destination = TvRoyalDestination.HOME
                 enteredHome = true
             },
         )
@@ -65,6 +139,7 @@ fun TvRoyalRoot(
             null -> Unit
             RoyalRouteTarget.MainHome -> {
                 startupViewModel.consumeRouteTarget()
+                destination = TvRoyalDestination.HOME
                 enteredHome = true
             }
 
