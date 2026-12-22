@@ -80,19 +80,7 @@ class RoyalStartupViewModel @Inject constructor(
 
             when (authOutcome) {
                 is RoyalAuthOutcome.Failed -> {
-                    val hasLocalPlaylists = runCatching {
-                        playlistRepository.getAll().isNotEmpty()
-                    }.getOrDefault(false) || preferencesStore.readStalkerPortal() != null
-                    _state.update {
-                        it.copy(
-                            progressPercent = 60,
-                            stage = RoyalSplashStage.AUTH,
-                            dialog = RoyalDialogState.NetworkError(
-                                reason = authOutcome.reason,
-                                hasLocalPlaylists = hasLocalPlaylists,
-                            ),
-                        )
-                    }
+                    routeFromLocalPlaylistsOrChangePlaylist()
                 }
 
                 is RoyalAuthOutcome.Authenticated -> {
@@ -133,21 +121,25 @@ class RoyalStartupViewModel @Inject constructor(
                         }
 
                         is RoyalSubscriptionDecision.ShowNotice -> {
-                            _state.update {
-                                it.copy(
-                                    progressPercent = 75,
-                                    dialog = RoyalDialogState.SubscriptionNotice(
-                                        kind = decision.kind,
-                                        title = decision.title,
-                                        description = decision.description,
-                                        macAddress = syncedIdentity.macAddress,
-                                        deviceKey = syncedIdentity.deviceKey,
-                                        canContinue = decision.canContinue,
-                                        isTvLike = syncedIdentity.formFactor.isTvLike,
-                                        websiteUrl = ROYAL_WEBSITE_URL,
-                                        telegramUrl = telegramUrl,
-                                    ),
-                                )
+                            if (decision.kind == RoyalNoticeKind.NO_PLAYLIST) {
+                                routeFromLocalPlaylistsOrChangePlaylist()
+                            } else {
+                                _state.update {
+                                    it.copy(
+                                        progressPercent = 75,
+                                        dialog = RoyalDialogState.SubscriptionNotice(
+                                            kind = decision.kind,
+                                            title = decision.title,
+                                            description = decision.description,
+                                            macAddress = syncedIdentity.macAddress,
+                                            deviceKey = syncedIdentity.deviceKey,
+                                            canContinue = decision.canContinue,
+                                            isTvLike = syncedIdentity.formFactor.isTvLike,
+                                            websiteUrl = ROYAL_WEBSITE_URL,
+                                            telegramUrl = telegramUrl,
+                                        ),
+                                    )
+                                }
                             }
                         }
 
@@ -250,6 +242,24 @@ class RoyalStartupViewModel @Inject constructor(
         _state.update { it.copy(routeTarget = null) }
     }
 
+    private suspend fun routeFromLocalPlaylistsOrChangePlaylist() {
+        val localPlaylists = runCatching { playlistRepository.getAll() }.getOrDefault(emptyList())
+        val savedStalker = preferencesStore.readStalkerPortal()
+        val target = when {
+            localPlaylists.isNotEmpty() -> RoyalRouteTarget.MainHome
+            savedStalker != null -> RoyalRouteTarget.StalkerPortal(savedStalker)
+            else -> RoyalRouteTarget.ChangePlaylist
+        }
+        _state.update {
+            it.copy(
+                progressPercent = 100,
+                stage = RoyalSplashStage.READY,
+                dialog = RoyalDialogState.None,
+                routeTarget = target,
+            )
+        }
+    }
+
     private suspend fun proceedToPlaylistRouting(appInfo: AppInfoModel) {
         val current = _state.value
         val entry = RoyalSubscriptionEvaluator.resolveAutoRouteEntry(
@@ -258,13 +268,7 @@ class RoyalStartupViewModel @Inject constructor(
             isAmazon = current.formFactor == RoyalDeviceFormFactor.AMAZON_TV,
         )
         if (entry == null) {
-            _state.update {
-                it.copy(
-                    progressPercent = 100,
-                    stage = RoyalSplashStage.READY,
-                    routeTarget = RoyalRouteTarget.ChangePlaylist,
-                )
-            }
+            routeFromLocalPlaylistsOrChangePlaylist()
             return
         }
 

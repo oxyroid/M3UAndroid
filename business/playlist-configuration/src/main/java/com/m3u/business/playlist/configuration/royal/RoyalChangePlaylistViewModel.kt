@@ -35,15 +35,19 @@ class RoyalChangePlaylistViewModel @Inject constructor(
     private val stalkerPortalGateway: StalkerPortalGateway,
 ) : ViewModel() {
     private val _state = MutableStateFlow(
-        RoyalChangePlaylistUiState(
-            macAddress = preferencesStore.identityFlow.value.macAddress,
-            deviceKey = preferencesStore.identityFlow.value.deviceKey,
-            formFactor = preferencesStore.identityFlow.value.formFactor,
-            languageCode = preferencesStore.getLanguageCode(),
-            remoteUrls = authRepository.getCachedAppInfo()?.urls.orEmpty(),
-            selectedIndex = preferencesStore.getSelectedPlaylistIndex(),
-            stalkerState = stalkerPortalGateway.sessionState.value,
-        ),
+        preferencesStore.readServerNotice().let { notice ->
+            RoyalChangePlaylistUiState(
+                macAddress = preferencesStore.identityFlow.value.macAddress,
+                deviceKey = preferencesStore.identityFlow.value.deviceKey,
+                formFactor = preferencesStore.identityFlow.value.formFactor,
+                languageCode = preferencesStore.getLanguageCode(),
+                remoteUrls = authRepository.getCachedAppInfo()?.urls.orEmpty(),
+                selectedIndex = preferencesStore.getSelectedPlaylistIndex(),
+                stalkerState = stalkerPortalGateway.sessionState.value,
+                noticeTitle = if (notice.msgActive) notice.msgTitle else "",
+                noticeBody = if (notice.msgActive) notice.msgBody else "",
+            )
+        },
     )
     val state: StateFlow<RoyalChangePlaylistUiState> = _state.asStateFlow()
 
@@ -102,11 +106,14 @@ class RoyalChangePlaylistViewModel @Inject constructor(
                             )
                         }
                     } else {
+                        val notice = outcome.response.notice
                         _state.update {
                             it.copy(
                                 isBusy = false,
                                 remoteUrls = outcome.response.appInfo.urls,
                                 selectedIndex = preferencesStore.getSelectedPlaylistIndex(),
+                                noticeTitle = if (notice.msgActive) notice.msgTitle else "",
+                                noticeBody = if (notice.msgActive) notice.msgBody else "",
                                 errorMessage = null,
                             )
                         }

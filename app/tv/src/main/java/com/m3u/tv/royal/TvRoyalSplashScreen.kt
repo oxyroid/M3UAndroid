@@ -42,6 +42,7 @@ import com.m3u.core.foundation.royal.ROYAL_TELEGRAM_URL
 import com.m3u.core.foundation.royal.ROYAL_WEBSITE_URL
 import com.m3u.core.foundation.royal.RoyalDeviceFormFactor
 import com.m3u.core.foundation.royal.ui.RoyalCrownLogo
+import com.m3u.core.foundation.royal.ui.RoyalGifLoader
 import com.m3u.core.foundation.royal.ui.RoyalGoldColors
 import com.m3u.core.foundation.royal.ui.RoyalSplashBackdrop
 import com.m3u.i18n.R.string
@@ -128,31 +129,17 @@ fun TvRoyalSplashScreen(
                     .widthIn(max = 680.dp)
                     .fillMaxWidth(),
             ) {
-                RoyalCrownLogo(modifier = Modifier.size(128.dp))
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = stringResource(string.feat_splash_brand_title),
-                    color = RoyalGoldColors.GoldBright,
-                    fontFamily = TvFonts.Accent,
-                    fontSize = 34.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 3.sp,
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = stringResource(string.feat_splash_brand_tagline),
-                    color = RoyalGoldColors.TextMuted,
-                    fontFamily = TvFonts.Body,
-                    fontSize = 18.sp,
-                )
-                Spacer(Modifier.height(32.dp))
+                RoyalCrownLogo(modifier = Modifier.size(width = 240.dp, height = 144.dp))
+                Spacer(Modifier.height(20.dp))
+                RoyalGifLoader(modifier = Modifier.size(60.dp))
+                Spacer(Modifier.height(18.dp))
 
                 val fraction = (state.progressPercent.coerceIn(0, 100)) / 100f
                 Box(
                     modifier = Modifier
-                        .fillMaxWidth(0.8f)
-                        .height(12.dp)
-                        .clip(RoundedCornerShape(6.dp))
+                        .fillMaxWidth(0.65f)
+                        .height(8.dp)
+                        .clip(RoundedCornerShape(4.dp))
                         .background(RoyalGoldColors.TrackInactive),
                 ) {
                     Box(
@@ -170,23 +157,23 @@ fun TvRoyalSplashScreen(
                             ),
                     )
                 }
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(10.dp))
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth(0.8f),
+                    modifier = Modifier.fillMaxWidth(0.65f),
                 ) {
                     Text(
                         text = tvStageLabel(state),
                         color = RoyalGoldColors.TextIvory,
                         fontFamily = TvFonts.Body,
-                        fontSize = 18.sp,
+                        fontSize = 16.sp,
                     )
                     Text(
                         text = stringResource(string.feat_splash_progress_percent, state.progressPercent.coerceIn(0, 100)),
                         color = RoyalGoldColors.GoldBright,
                         fontFamily = FontFamily.Monospace,
-                        fontSize = 18.sp,
+                        fontSize = 16.sp,
                         fontWeight = FontWeight.Bold,
                     )
                 }

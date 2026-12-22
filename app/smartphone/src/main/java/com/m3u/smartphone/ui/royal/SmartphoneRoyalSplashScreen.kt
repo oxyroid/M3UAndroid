@@ -44,6 +44,7 @@ import com.m3u.core.foundation.royal.ROYAL_TELEGRAM_URL
 import com.m3u.core.foundation.royal.ROYAL_WEBSITE_URL
 import com.m3u.core.foundation.royal.RoyalDeviceFormFactor
 import com.m3u.core.foundation.royal.ui.RoyalCrownLogo
+import com.m3u.core.foundation.royal.ui.RoyalGifLoader
 import com.m3u.core.foundation.royal.ui.RoyalGoldColors
 import com.m3u.core.foundation.royal.ui.RoyalSplashBackdrop
 import com.m3u.i18n.R.string
@@ -131,37 +132,25 @@ fun SmartphoneRoyalSplashScreen(
                     .widthIn(max = 520.dp)
                     .fillMaxWidth(),
             ) {
-                RoyalCrownLogo(modifier = Modifier.size(96.dp))
+                RoyalCrownLogo(modifier = Modifier.size(width = 200.dp, height = 120.dp))
+                Spacer(Modifier.height(16.dp))
+                RoyalGifLoader(modifier = Modifier.size(50.dp))
                 Spacer(Modifier.height(14.dp))
-                Text(
-                    text = stringResource(string.feat_splash_brand_title),
-                    color = RoyalGoldColors.GoldBright,
-                    fontSize = 28.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 2.sp,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = stringResource(string.feat_splash_brand_tagline),
-                    color = RoyalGoldColors.TextMuted,
-                    fontSize = 13.sp,
-                )
-                Spacer(Modifier.height(26.dp))
 
                 LinearProgressIndicator(
                     progress = { (state.progressPercent.coerceIn(0, 100)) / 100f },
                     color = RoyalGoldColors.GoldPrimary,
                     trackColor = RoyalGoldColors.TrackInactive,
                     modifier = Modifier
-                        .fillMaxWidth(0.76f)
-                        .height(8.dp)
-                        .clip(RoundedCornerShape(4.dp)),
+                        .fillMaxWidth(0.68f)
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(3.dp)),
                 )
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(8.dp))
                 Row(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.fillMaxWidth(0.76f),
+                    modifier = Modifier.fillMaxWidth(0.68f),
                 ) {
                     Text(
                         text = stageLabel(state),

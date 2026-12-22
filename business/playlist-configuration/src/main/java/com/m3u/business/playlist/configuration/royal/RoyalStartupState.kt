@@ -123,6 +123,8 @@ data class RoyalChangePlaylistUiState(
     val localPlaylists: List<Playlist> = emptyList(),
     val stalkerState: StalkerPortalSessionState = StalkerPortalSessionState.Inactive,
     val isBusy: Boolean = false,
+    val noticeTitle: String = "",
+    val noticeBody: String = "",
     val errorMessage: String? = null,
     val bannedDialog: RoyalDialogState.Banned? = null,
     val navigationTarget: RoyalRouteTarget? = null,

@@ -1,7 +1,9 @@
 package com.m3u.smartphone.ui.royal
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +29,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -41,11 +42,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,16 +58,18 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.m3u.business.playlist.configuration.royal.RoyalChangePlaylistUiState
 import com.m3u.business.playlist.configuration.royal.RoyalManualSourceInput
-import com.m3u.core.foundation.royal.ROYAL_TELEGRAM_URL
+import com.m3u.core.foundation.R as RoyalFoundationR
 import com.m3u.core.foundation.royal.ROYAL_WEBSITE_URL
 import com.m3u.core.foundation.royal.RoyalPlaylistTarget
 import com.m3u.core.foundation.royal.RoyalUrlClassifier
 import com.m3u.core.foundation.royal.StalkerPortalSessionState
 import com.m3u.core.foundation.royal.ui.RoyalCrownLogo
+import com.m3u.core.foundation.royal.ui.RoyalGifLoader
 import com.m3u.core.foundation.royal.ui.RoyalGoldColors
 import com.m3u.core.foundation.royal.ui.RoyalSplashBackdrop
 import com.m3u.data.database.model.Playlist
 import com.m3u.i18n.R.string
+import com.m3u.smartphone.BuildConfig
 
 @Composable
 fun SmartphoneChangePlaylistScreen(
@@ -79,280 +86,162 @@ fun SmartphoneChangePlaylistScreen(
     modifier: Modifier = Modifier,
 ) {
     var showAddDialog by remember { mutableStateOf(false) }
+    val goldCardGradient = remember {
+        Brush.linearGradient(
+            colors = listOf(RoyalGoldColors.GoldDeep, RoyalGoldColors.ObsidianBg),
+        )
+    }
 
-    RoyalSplashBackdrop(modifier = modifier) {
+    RoyalSplashBackdrop(
+        applyDimScrim = true,
+        modifier = modifier,
+    ) {
         Row(
-            horizontalArrangement = Arrangement.spacedBy(18.dp),
             modifier = Modifier
                 .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .padding(20.dp),
+                .windowInsetsPadding(WindowInsets.safeDrawing),
         ) {
-            Surface(
-                color = RoyalGoldColors.SurfaceCard.copy(alpha = 0.92f),
-                shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, RoyalGoldColors.BorderStrong),
+            // Left 70% pane matching activity_change_playlist_mobile.xml (vertical_line = 0.7)
+            Box(
                 modifier = Modifier
-                    .weight(0.38f)
-                    .fillMaxHeight(),
+                    .weight(0.70f)
+                    .fillMaxHeight()
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
             ) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(18.dp),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        RoyalCrownLogo(modifier = Modifier.size(44.dp))
-                        Column {
-                            Text(
-                                text = stringResource(string.feat_splash_brand_title),
-                                color = RoyalGoldColors.GoldBright,
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                text = stringResource(string.feat_splash_change_playlist_title),
-                                color = RoyalGoldColors.TextMuted,
-                                fontSize = 12.sp,
-                            )
-                        }
-                    }
-
-                    Text(
-                        text = stringResource(string.feat_splash_change_playlist_subtitle, ROYAL_WEBSITE_URL),
-                        color = RoyalGoldColors.TextIvory,
-                        fontSize = 12.sp,
-                    )
-
-                    Surface(
-                        color = RoyalGoldColors.SurfaceCardRaised,
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, RoyalGoldColors.BorderSubtle),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                            modifier = Modifier.padding(12.dp),
-                        ) {
-                            Text(
-                                text = stringResource(string.feat_splash_mac_label),
-                                color = RoyalGoldColors.TextMuted,
-                                fontSize = 11.sp,
-                            )
-                            Text(
-                                text = state.macAddress,
-                                color = RoyalGoldColors.TextIvory,
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = stringResource(string.feat_splash_device_key_label),
-                                color = RoyalGoldColors.TextMuted,
-                                fontSize = 11.sp,
-                            )
-                            Text(
-                                text = state.deviceKey,
-                                color = RoyalGoldColors.GoldBright,
-                                fontFamily = FontFamily.Monospace,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                    }
-
-                    Button(
-                        onClick = onReload,
-                        enabled = !state.isBusy,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = RoyalGoldColors.GoldPrimary,
-                            contentColor = RoyalGoldColors.ObsidianBg,
-                        ),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        if (state.isBusy) {
-                            CircularProgressIndicator(
-                                color = RoyalGoldColors.ObsidianBg,
-                                strokeWidth = 2.dp,
-                                modifier = Modifier.size(16.dp),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                        }
-                        Text(stringResource(string.feat_splash_action_reload), fontWeight = FontWeight.Bold)
-                    }
-
-                    OutlinedButton(
-                        onClick = { showAddDialog = true },
-                        enabled = !state.isBusy,
-                        border = BorderStroke(1.dp, RoyalGoldColors.BorderStrong),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = RoyalGoldColors.GoldBright),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(string.feat_splash_action_add_source))
-                    }
-
-                    if (state.localPlaylists.isNotEmpty()) {
-                        OutlinedButton(
-                            onClick = onOpenHome,
-                            border = BorderStroke(1.dp, RoyalGoldColors.BorderSubtle),
-                            colors = ButtonDefaults.outlinedButtonColors(contentColor = RoyalGoldColors.TextIvory),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(string.feat_splash_action_open_home))
-                        }
-                    }
-
-                    Spacer(Modifier.weight(1f))
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        TextButton(
-                            onClick = { onOpenWebsite(ROYAL_WEBSITE_URL) },
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Text(
-                                text = stringResource(string.feat_splash_action_open_website),
-                                color = RoyalGoldColors.GoldPrimary,
-                                fontSize = 11.sp,
-                            )
-                        }
-                        TextButton(
-                            onClick = { onOpenTelegram(ROYAL_TELEGRAM_URL) },
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Text(
-                                text = stringResource(string.feat_splash_action_contact_telegram),
-                                color = RoyalGoldColors.TextMuted,
-                                fontSize = 11.sp,
-                            )
-                        }
-                    }
-                }
-            }
-
-            Column(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier
-                    .weight(0.62f)
-                    .fillMaxHeight(),
-            ) {
-                state.errorMessage?.let { rawError ->
-                    Surface(
-                        color = RoyalGoldColors.BanCrimson.copy(alpha = 0.28f),
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, RoyalGoldColors.BanCrimson),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable(onClick = onDismissError),
-                    ) {
-                        Text(
-                            text = if (rawError == "invalid_input") {
-                                stringResource(string.feat_splash_error_invalid_input)
-                            } else {
-                                rawError
-                            },
-                            color = RoyalGoldColors.TextIvory,
-                            fontSize = 12.sp,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                        )
-                    }
-                }
-
-                LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize(),
                 ) {
-                    item {
-                        Text(
-                            text = stringResource(string.feat_splash_section_server_portals),
-                            color = RoyalGoldColors.GoldBright,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Bold,
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        RoyalCrownLogo(modifier = Modifier.size(width = 56.dp, height = 34.dp))
+                        Box(
+                            modifier = Modifier
+                                .width(1.5.dp)
+                                .height(22.dp)
+                                .background(Color.White),
                         )
-                    }
-
-                    if (state.remoteUrls.isEmpty()) {
-                        item {
-                            Surface(
-                                color = RoyalGoldColors.SurfaceCard.copy(alpha = 0.7f),
-                                shape = RoundedCornerShape(14.dp),
+                        Text(
+                            text = stringResource(string.feat_splash_change_playlist_title),
+                            color = Color.White,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f),
+                        )
+                        OutlinedButton(
+                            onClick = { showAddDialog = true },
+                            enabled = !state.isBusy,
+                            border = BorderStroke(1.dp, RoyalGoldColors.BorderStrong),
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = RoyalGoldColors.GoldBright),
+                        ) {
+                            Text(stringResource(string.feat_splash_action_add_source), fontSize = 12.sp)
+                        }
+                        if (state.localPlaylists.isNotEmpty()) {
+                            OutlinedButton(
+                                onClick = onOpenHome,
                                 border = BorderStroke(1.dp, RoyalGoldColors.BorderSubtle),
-                                modifier = Modifier.fillMaxWidth(),
+                                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
                             ) {
-                                Text(
-                                    text = stringResource(string.feat_splash_empty_portals, ROYAL_WEBSITE_URL),
-                                    color = RoyalGoldColors.TextMuted,
-                                    fontSize = 13.sp,
-                                    modifier = Modifier.padding(16.dp),
-                                )
+                                Text(stringResource(string.feat_splash_action_open_home), fontSize = 12.sp)
                             }
                         }
-                    } else {
-                        itemsIndexed(state.remoteUrls) { index, entry ->
-                            val target = remember(entry, state.macAddress) {
-                                RoyalUrlClassifier.classify(entry, state.macAddress)
+                    }
+
+                    state.errorMessage?.let { rawError ->
+                        Surface(
+                            color = RoyalGoldColors.BanCrimson.copy(alpha = 0.35f),
+                            shape = RoundedCornerShape(10.dp),
+                            border = BorderStroke(1.dp, RoyalGoldColors.BanCrimson),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable(onClick = onDismissError),
+                        ) {
+                            Text(
+                                text = if (rawError == "invalid_input") {
+                                    stringResource(string.feat_splash_error_invalid_input)
+                                } else {
+                                    rawError
+                                },
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                            )
+                        }
+                    }
+
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth(),
+                    ) {
+                        if (state.remoteUrls.isEmpty() && state.localPlaylists.isEmpty()) {
+                            item {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(goldCardGradient, RoundedCornerShape(10.dp))
+                                        .border(BorderStroke(1.dp, RoyalGoldColors.BorderStrong), RoundedCornerShape(10.dp))
+                                        .padding(14.dp),
+                                ) {
+                                    Text(
+                                        text = stringResource(string.feat_splash_empty_portals, ROYAL_WEBSITE_URL),
+                                        color = RoyalGoldColors.TextMuted,
+                                        fontSize = 13.sp,
+                                    )
+                                }
                             }
-                            val (typeLabel, badgeColor) = when (target) {
-                                is RoyalPlaylistTarget.Stalker ->
-                                    stringResource(string.feat_splash_source_stalker) to RoyalGoldColors.BadgeStalker
+                        }
 
-                                is RoyalPlaylistTarget.Xtream ->
-                                    stringResource(string.feat_splash_source_xtream) to RoyalGoldColors.BadgeXtream
-
-                                is RoyalPlaylistTarget.M3u ->
-                                    stringResource(string.feat_splash_source_m3u) to RoyalGoldColors.BadgeM3u
-
-                                is RoyalPlaylistTarget.Invalid ->
-                                    stringResource(string.feat_splash_source_m3u) to RoyalGoldColors.TextMuted
-                            }
-                            val isSelected = index == state.selectedIndex
-                            Surface(
-                                color = if (isSelected) RoyalGoldColors.SurfaceCardRaised else RoyalGoldColors.SurfaceCard,
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(
-                                    width = if (isSelected) 1.5.dp else 1.dp,
-                                    color = if (isSelected) RoyalGoldColors.GoldPrimary else RoyalGoldColors.BorderSubtle,
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable(enabled = !state.isBusy) { onActivateRemote(index) },
-                            ) {
+                        if (state.remoteUrls.isNotEmpty()) {
+                            itemsIndexed(state.remoteUrls) { index, entry ->
+                                val target = remember(entry, state.macAddress) {
+                                    RoyalUrlClassifier.classify(entry, state.macAddress)
+                                }
+                                val typeLabel = when (target) {
+                                    is RoyalPlaylistTarget.Stalker -> stringResource(string.feat_splash_source_stalker)
+                                    is RoyalPlaylistTarget.Xtream -> stringResource(string.feat_splash_source_xtream)
+                                    is RoyalPlaylistTarget.M3u,
+                                    is RoyalPlaylistTarget.Invalid,
+                                    -> stringResource(string.feat_splash_source_m3u)
+                                }
+                                val isSelected = index == state.selectedIndex
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
-                                    modifier = Modifier.padding(14.dp),
-                                ) {
-                                    Surface(
-                                        color = badgeColor.copy(alpha = 0.2f),
-                                        shape = RoundedCornerShape(8.dp),
-                                        border = BorderStroke(1.dp, badgeColor.copy(alpha = 0.7f)),
-                                    ) {
-                                        Text(
-                                            text = typeLabel,
-                                            color = badgeColor,
-                                            fontSize = 10.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(goldCardGradient, RoundedCornerShape(10.dp))
+                                        .border(
+                                            BorderStroke(
+                                                width = if (isSelected) 1.5.dp else 1.dp,
+                                                color = if (isSelected) RoyalGoldColors.GoldBright else RoyalGoldColors.BorderStrong,
+                                            ),
+                                            RoundedCornerShape(10.dp),
                                         )
-                                    }
+                                        .clickable(enabled = !state.isBusy) { onActivateRemote(index) }
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                                ) {
+                                    Image(
+                                        painter = painterResource(id = RoyalFoundationR.drawable.change_m3u_icon_gold),
+                                        contentDescription = null,
+                                        contentScale = ContentScale.Fit,
+                                        modifier = Modifier.size(28.dp),
+                                    )
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = entry.name.ifBlank { typeLabel },
-                                            color = RoyalGoldColors.TextIvory,
+                                            color = Color.White,
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.SemiBold,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                         Text(
-                                            text = entry.url,
+                                            text = "$typeLabel · ${entry.url}",
                                             color = RoyalGoldColors.TextMuted,
                                             fontFamily = FontFamily.Monospace,
                                             fontSize = 11.sp,
@@ -371,21 +260,18 @@ fun SmartphoneChangePlaylistScreen(
                                 }
                             }
                         }
-                    }
 
-                    val stalkerState = state.stalkerState
-                    if (stalkerState is StalkerPortalSessionState.Configured) {
-                        val stalkerConfig = stalkerState.config
-                        item {
-                            Surface(
-                                color = RoyalGoldColors.SurfaceCardRaised,
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(1.dp, RoyalGoldColors.BadgeStalker),
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
+                        val stalkerState = state.stalkerState
+                        if (stalkerState is StalkerPortalSessionState.Configured) {
+                            val stalkerConfig = stalkerState.config
+                            item {
                                 Column(
                                     verticalArrangement = Arrangement.spacedBy(2.dp),
-                                    modifier = Modifier.padding(14.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(goldCardGradient, RoundedCornerShape(10.dp))
+                                        .border(BorderStroke(1.dp, RoyalGoldColors.GoldBright), RoundedCornerShape(10.dp))
+                                        .padding(12.dp),
                                 ) {
                                     Text(
                                         text = "${stringResource(string.feat_splash_source_stalker)} · ${stalkerConfig.portalName}",
@@ -402,36 +288,38 @@ fun SmartphoneChangePlaylistScreen(
                                 }
                             }
                         }
-                    }
 
-                    if (state.localPlaylists.isNotEmpty()) {
-                        item {
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                text = stringResource(string.feat_splash_section_local_playlists),
-                                color = RoyalGoldColors.GoldBright,
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                        items(state.localPlaylists, key = { it.url }) { playlist ->
-                            Surface(
-                                color = RoyalGoldColors.SurfaceCard,
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(1.dp, RoyalGoldColors.BorderSubtle),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { onOpenLocal(playlist) },
-                            ) {
+                        if (state.localPlaylists.isNotEmpty()) {
+                            item {
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    text = stringResource(string.feat_splash_section_local_playlists),
+                                    color = RoyalGoldColors.GoldBright,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                            }
+                            items(state.localPlaylists, key = { it.url }) { playlist ->
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    modifier = Modifier.padding(14.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(goldCardGradient, RoundedCornerShape(10.dp))
+                                        .border(BorderStroke(1.dp, RoyalGoldColors.BorderStrong), RoundedCornerShape(10.dp))
+                                        .clickable { onOpenLocal(playlist) }
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
                                 ) {
+                                    Image(
+                                        painter = painterResource(id = RoyalFoundationR.drawable.tv_icon_gold),
+                                        contentDescription = null,
+                                        contentScale = ContentScale.Fit,
+                                        modifier = Modifier.size(26.dp),
+                                    )
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
                                             text = playlist.title,
-                                            color = RoyalGoldColors.TextIvory,
+                                            color = Color.White,
                                             fontSize = 14.sp,
                                             fontWeight = FontWeight.SemiBold,
                                             maxLines = 1,
@@ -439,7 +327,7 @@ fun SmartphoneChangePlaylistScreen(
                                         )
                                         Text(
                                             text = playlist.source.value.uppercase(),
-                                            color = RoyalGoldColors.GoldPrimary,
+                                            color = RoyalGoldColors.GoldBright,
                                             fontSize = 11.sp,
                                         )
                                     }
@@ -447,13 +335,157 @@ fun SmartphoneChangePlaylistScreen(
                                         text = stringResource(string.feat_splash_action_activate_source),
                                         color = RoyalGoldColors.GoldBright,
                                         fontSize = 12.sp,
-                                        fontWeight = FontWeight.SemiBold,
+                                        fontWeight = FontWeight.Bold,
                                     )
                                 }
                             }
                         }
                     }
+
+                    // Bottom Reload button + server notification matching btn_reload_fast, notiTitle, notiContent
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Button(
+                            onClick = onReload,
+                            enabled = !state.isBusy,
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = RoyalGoldColors.GoldDeep,
+                                contentColor = Color.White,
+                            ),
+                            border = BorderStroke(1.dp, RoyalGoldColors.GoldBright),
+                        ) {
+                            Image(
+                                painter = painterResource(id = RoyalFoundationR.drawable.reload_icon_gold),
+                                contentDescription = null,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(string.feat_splash_action_reload), fontWeight = FontWeight.Bold)
+                        }
+                        if (state.noticeTitle.isNotBlank()) {
+                            Text(
+                                text = state.noticeTitle,
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                        if (state.noticeBody.isNotBlank()) {
+                            Text(
+                                text = state.noticeBody,
+                                color = RoyalGoldColors.TextMuted,
+                                fontSize = 11.sp,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                    }
                 }
+
+                if (state.isBusy) {
+                    RoyalGifLoader(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .size(48.dp),
+                    )
+                }
+            }
+
+            // White vertical divider matching divider_view in activity_change_playlist_mobile.xml
+            Box(
+                modifier = Modifier
+                    .width(1.5.dp)
+                    .fillMaxHeight()
+                    .background(Color.White),
+            )
+
+            // Right 30% pane matching activity_change_playlist_mobile.xml (QR, Open website, link, MAC, Device Key, version)
+            Box(
+                modifier = Modifier
+                    .weight(0.30f)
+                    .fillMaxHeight()
+                    .padding(horizontal = 12.dp, vertical = 12.dp),
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    Image(
+                        painter = painterResource(id = RoyalFoundationR.drawable.image_qrcode),
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.size(72.dp),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Button(
+                        onClick = { onOpenWebsite(ROYAL_WEBSITE_URL) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = RoyalGoldColors.GoldDeep,
+                            contentColor = Color.White,
+                        ),
+                        border = BorderStroke(1.dp, RoyalGoldColors.GoldBright),
+                    ) {
+                        Text(
+                            text = stringResource(string.feat_splash_action_open_website),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = ROYAL_WEBSITE_URL,
+                        color = RoyalGoldColors.GoldBright,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(string.feat_splash_change_playlist_subtitle, ROYAL_WEBSITE_URL),
+                        color = Color.White,
+                        fontSize = 10.sp,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(string.feat_splash_mac_label),
+                        color = Color.White,
+                        fontSize = 11.sp,
+                    )
+                    Text(
+                        text = state.macAddress,
+                        color = RoyalGoldColors.GoldBright,
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(string.feat_splash_device_key_label),
+                        color = Color.White,
+                        fontSize = 11.sp,
+                    )
+                    Text(
+                        text = state.deviceKey,
+                        color = RoyalGoldColors.GoldBright,
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
+                Text(
+                    text = "v${BuildConfig.VERSION_NAME}",
+                    color = Color.White,
+                    fontSize = 11.sp,
+                    modifier = Modifier.align(Alignment.BottomEnd),
+                )
             }
         }
     }
