@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black_50">#66000000</color>
+    <color name="button_colors">#99ceab4d</color>
+    <color name="gray">#ffdadada</color>
+    <color name="home_item_color">#33f5e2b6</color>
+    <color name="item_channel_bg">#33f5e2b6</color>
+    <color name="trans_parent">#00ffffff</color>
+    <color name="transparent">#00000000</color>
+    <color name="white">#ffffffff</color>
+    <color name="yellow">#fff0ca4c</color>
+    <color name="Shadeed_gradint_chanelcrad_1">#80ceab4d</color>
+    <color name="Shadeed_gradint_chanelcrad_2">#ff0e202c</color>
+    <color name="Shadeed_gradint_home_1">#ff704e0f</color>
+    <color name="Shadeed_gradint_home_2">#ff120f0c</color>
+    <color name="Shadeed_gradint_home_small_1">#80ceab4d</color>
+    <color name="Shadeed_gradint_portel_1">#ffd27a</color>
+    <color name="Shadeed_gradint_portel_2">#c89b3c</color>
+    <color name="winget_gradint_1">#80FFB84D</color>
+    <color name="winget_gradint_2">#EE0C0A08</color>
+    <color name="winget_spinner_1">#ff704e0f</color>
+    <color name="winget_spinner_2">#ff120f0c</color>
+    <color name="gradient_gold_start">#ffceab4d</color>
+    <color name="gradient_gold_end">#cc9c7d38</color>
+</resources>

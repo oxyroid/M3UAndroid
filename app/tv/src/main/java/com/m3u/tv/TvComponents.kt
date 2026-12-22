@@ -72,6 +72,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import coil.compose.AsyncImage
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import com.m3u.core.foundation.R as RoyalFoundationR
 import com.m3u.core.foundation.util.basic.title
 import com.m3u.data.database.model.Channel
 import com.m3u.data.database.model.Playlist
@@ -85,16 +88,24 @@ import java.util.Locale
 fun TvBackdrop(channel: Channel?) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Box(Modifier.fillMaxSize()) {
-        AsyncImage(
-            model = channel?.cover,
+        Image(
+            painter = painterResource(id = RoyalFoundationR.drawable.background2_gold),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()
         )
+        if (!channel?.cover.isNullOrBlank()) {
+            AsyncImage(
+                model = channel?.cover,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.78f))
+                .background(Color.Black.copy(alpha = 0.45f))
         )
         Box(
             modifier = Modifier
@@ -103,9 +114,9 @@ fun TvBackdrop(channel: Channel?) {
                     Brush.horizontalGradient(
                         *tvLeadingGradientColorStops(
                             isRtl = isRtl,
-                            leading = TvColors.Background,
-                            middle = TvColors.Background.copy(alpha = 0.92f),
-                            trailing = TvColors.Background.copy(alpha = 0.72f),
+                            leading = TvColors.Background.copy(alpha = 0.85f),
+                            middle = TvColors.Background.copy(alpha = 0.62f),
+                            trailing = TvColors.Background.copy(alpha = 0.38f),
                             middlePosition = 0.58f,
                         ).toTypedArray()
                     )
@@ -125,8 +136,18 @@ fun TvNavigationRail(
         modifier = Modifier
             .width(112.dp)
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.28f))
+            .background(Color.Black.copy(alpha = 0.40f))
+            .padding(vertical = 20.dp)
     ) {
+        Image(
+            painter = painterResource(id = RoyalFoundationR.drawable.home_logo2),
+            contentDescription = null,
+            contentScale = ContentScale.Fit,
+            modifier = Modifier
+                .size(width = 76.dp, height = 46.dp)
+                .padding(bottom = 12.dp)
+        )
+        Spacer(Modifier.height(12.dp))
         TvDestination.entries.forEach { destination ->
             RailItem(
                 destination = destination,
@@ -144,6 +165,12 @@ private fun RailItem(
     selected: Boolean,
     onClick: () -> Unit
 ) {
+    val goldIconRes = when (destination) {
+        TvDestination.Home -> RoyalFoundationR.drawable.tv_icon_gold
+        TvDestination.Library -> RoyalFoundationR.drawable.change_m3u_icon_gold
+        TvDestination.Favorites -> RoyalFoundationR.drawable.movie_icon_gold
+        TvDestination.Status -> RoyalFoundationR.drawable.ic_setting_gold
+    }
     FocusFrame(
         onClick = onClick,
         selected = selected,
@@ -153,13 +180,13 @@ private fun RailItem(
         semanticRole = Role.Tab,
         modifier = Modifier.size(64.dp)
     ) { focused ->
-        Icon(
-            imageVector = destination.icon,
+        Image(
+            painter = painterResource(id = goldIconRes),
             contentDescription = null,
-            tint = if (selected || focused) TvColors.OnFocus else TvColors.TextSecondary,
+            contentScale = ContentScale.Fit,
             modifier = Modifier
                 .align(Alignment.Center)
-                .size(28.dp)
+                .size(if (selected || focused) 34.dp else 30.dp)
         )
     }
 }

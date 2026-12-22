@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/_10sdp" />
+            <gradient android:startColor="@color/Shadeed_gradint_home_1" android:endColor="@color/Shadeed_gradint_home_2" android:angle="45.0" android:type="linear" />
+            <stroke android:width="@dimen/_1sdp" android:color="@color/button_colors" />
+        </shape>
+    </item>
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/_10sdp" />
+            <gradient android:startColor="@color/Shadeed_gradint_home_1" android:endColor="@color/Shadeed_gradint_home_2" android:angle="45.0" android:type="linear" />
+            <stroke android:width="@dimen/_1sdp" android:color="@color/button_colors" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/_10sdp" />
+            <gradient android:startColor="@color/Shadeed_gradint_home_1" android:endColor="@color/Shadeed_gradint_home_2" android:angle="45.0" android:type="linear" />
+            <stroke android:width="@dimen/_1sdp" android:color="@color/button_colors" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/_10sdp" />
+            <gradient android:startColor="@color/Shadeed_gradint_home_1" android:endColor="@color/Shadeed_gradint_home_2" android:angle="45.0" android:type="linear" />
+        </shape>
+    </item>
+</selector>

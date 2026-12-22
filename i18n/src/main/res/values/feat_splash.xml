@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feat_splash_brand_title" translatable="false">ROYAL Pro</string>
+    <string name="feat_splash_brand_tagline">Premium IPTV Experience</string>
+    <string name="feat_splash_device_tv">TV</string>
+    <string name="feat_splash_device_amazon">FIRE TV</string>
+    <string name="feat_splash_device_tablet">TABLET</string>
+    <string name="feat_splash_device_mobile">MOBILE</string>
+    <string name="feat_splash_mac_label">MAC Address</string>
+    <string name="feat_splash_device_key_label">Device Key</string>
+    <string name="feat_splash_mac_value">MAC Address: %1$s</string>
+    <string name="feat_splash_device_key_value">Device Key: %1$s</string>
+
+    <string name="feat_splash_stage_identity">Preparing device identity…</string>
+    <string name="feat_splash_stage_auth">Connecting to Royal Pro server…</string>
+    <string name="feat_splash_stage_subscription">Checking subscription status…</string>
+    <string name="feat_splash_stage_sync">Syncing playlist…</string>
+    <string name="feat_splash_stage_sync_count">Syncing playlist (%1$d channels)…</string>
+    <string name="feat_splash_stage_ready">Launching player…</string>
+    <string name="feat_splash_progress_percent">%1$d%%</string>
+
+    <string name="feat_splash_action_continue">Continue</string>
+    <string name="feat_splash_action_reload">Reload</string>
+    <string name="feat_splash_action_open_website">Open Website</string>
+    <string name="feat_splash_action_contact_telegram">Telegram Support</string>
+    <string name="feat_splash_action_manage_playlists">Manage Playlists</string>
+    <string name="feat_splash_action_exit">Exit App</string>
+    <string name="feat_splash_action_cancel">Cancel</string>
+    <string name="feat_splash_action_retry">Retry</string>
+    <string name="feat_splash_action_yes">Yes</string>
+    <string name="feat_splash_action_no">No</string>
+    <string name="feat_splash_portal_hint">Activation portal: %1$s</string>
+    <string name="feat_splash_telegram_hint">Support: %1$s</string>
+    <string name="feat_splash_network_error_title">Connection Error</string>
+    <string name="feat_splash_network_error_desc">Unable to reach Royal Pro servers. Check your internet connection, reload, or manage local playlists.</string>
+    <string name="feat_splash_playlist_failed">Playlist is not working. Please select or add another source.</string>
+
+    <string name="feat_splash_change_playlist_title">Playlist &amp; Portal Manager</string>
+    <string name="feat_splash_change_playlist_subtitle">Upload playlists at %1$s using your MAC Address &amp; Device Key, or add a source directly.</string>
+    <string name="feat_splash_section_server_portals">Server Portals &amp; Playlists</string>
+    <string name="feat_splash_section_local_playlists">Saved Local Playlists</string>
+    <string name="feat_splash_empty_portals">No playlists assigned yet. Activate or upload on %1$s and press Reload, or add a source below.</string>
+    <string name="feat_splash_action_open_home">Open Home</string>
+    <string name="feat_splash_action_activate_source">Load &amp; Watch</string>
+    <string name="feat_splash_action_add_source">Add Source</string>
+    <string name="feat_splash_badge_active">ACTIVE</string>
+    <string name="feat_splash_source_m3u">M3U</string>
+    <string name="feat_splash_source_xtream">XTREAM</string>
+    <string name="feat_splash_source_stalker">STALKER</string>
+    <string name="feat_splash_field_name">Playlist Name</string>
+    <string name="feat_splash_field_m3u_url">M3U / M3U8 URL</string>
+    <string name="feat_splash_field_server_url">Server URL (http://host:port)</string>
+    <string name="feat_splash_field_username">Username</string>
+    <string name="feat_splash_field_password">Password</string>
+    <string name="feat_splash_field_portal_url">Stalker Portal URL (http://host/c/)</string>
+    <string name="feat_splash_field_stalker_mac">Stalker MAC Address</string>
+    <string name="feat_splash_action_save_and_connect">Save &amp; Connect</string>
+    <string name="feat_splash_error_invalid_input">Please fill in all required fields with a valid URL.</string>
+
+    <string name="feat_splash_stalker_ready_title">Stalker Portal Configured</string>
+    <string name="feat_splash_stalker_ready_desc">Portal credentials are saved and ready for the Stalker engine module (Phase 2).</string>
+    <string name="feat_splash_stalker_portal_url_value">Portal URL: %1$s</string>
+    <string name="feat_splash_stalker_mac_value">Portal MAC: %1$s</string>
+    <string name="feat_splash_action_switch_playlist">Switch Playlist / Portal</string>
+    <string name="feat_splash_crash_guard_title">Debug Crash Guard</string>
+    <string name="feat_splash_crash_guard_subtitle">Captured an uncaught startup/runtime exception in debug mode. Inspect or copy the stacktrace, or continue into Splash / ChangePlaylist.</string>
+    <string name="feat_splash_crash_guard_thread_value">Thread: %1$s</string>
+    <string name="feat_splash_crash_guard_action_copy">Copy Stacktrace</string>
+    <string name="feat_splash_crash_guard_copied">Stacktrace copied to clipboard</string>
+    <string name="feat_splash_crash_guard_action_splash">Continue to Splash</string>
+    <string name="feat_splash_crash_guard_action_playlist">Continue to ChangePlaylist</string>
+
+    <string name="feat_royal_home_live">Live TV</string>
+    <string name="feat_royal_home_movies">Movies</string>
+    <string name="feat_royal_home_series">Series</string>
+    <string name="feat_royal_home_account">Account</string>
+    <string name="feat_royal_home_change_playlist">Change Playlist</string>
+    <string name="feat_royal_home_settings">Settings</string>
+    <string name="feat_royal_home_reload">Reload</string>
+    <string name="feat_royal_home_exit">Exit</string>
+    <string name="feat_royal_home_sports">Sports &amp; Categories</string>
+    <string name="feat_royal_home_account_state">Account State</string>
+    <string name="feat_royal_home_expiry_date">Expiry Date</string>
+    <string name="feat_royal_home_playlist_expiry">Playlist</string>
+    <string name="feat_royal_home_exit_confirm">Are you sure you want to exit Royal Pro?</string>
+    <string name="feat_royal_home_yes">Yes</string>
+    <string name="feat_royal_home_no">No</string>
+
+    <string name="feat_royal_live_home">Home</string>
+    <string name="feat_royal_live_back">Back</string>
+    <string name="feat_royal_live_search_hint">Search channels…</string>
+    <string name="feat_royal_live_add_fav">Add to Fav</string>
+    <string name="feat_royal_live_remove_fav">Remove Fav</string>
+    <string name="feat_royal_live_catch_up">Catch up</string>
+    <string name="feat_royal_live_sort">Sort</string>
+    <string name="feat_royal_live_channels_mode">Channels</string>
+    <string name="feat_royal_live_fullscreen">Full Screen</string>
+    <string name="feat_royal_live_no_epg">No EPG available</string>
+    <string name="feat_royal_live_empty">No channels found</string>
+    <string name="feat_royal_live_sort_title">Sort Channels</string>
+    <string name="feat_royal_live_sort_default">Default</string>
+    <string name="feat_royal_live_sort_az">A - Z</string>
+    <string name="feat_royal_live_sort_za">Z - A</string>
+    <string name="feat_royal_live_sort_fav">Favorites First</string>
+    <string name="feat_royal_live_ok">OK</string>
+    <string name="feat_royal_live_cancel">Cancel</string>
+
+    <string name="feat_royal_settings_title">Settings</string>
+    <string name="feat_royal_settings_parent_control">Parental Control</string>
+    <string name="feat_royal_settings_language">Change Language</string>
+    <string name="feat_royal_settings_stream_format">Live Stream Format</string>
+    <string name="feat_royal_settings_external_player">External Player</string>
+    <string name="feat_royal_settings_auto_refresh">Auto Refresh Playlist</string>
+    <string name="feat_royal_settings_time_format">Time Format</string>
+    <string name="feat_royal_settings_subtitle">Subtitle Settings</string>
+    <string name="feat_royal_settings_hide_categories">Hide Categories</string>
+    <string name="feat_royal_settings_clear_history">Clear Watch History</string>
+    <string name="feat_royal_settings_device_type">Device Type</string>
+    <string name="feat_royal_settings_update">Check for Update</string>
+    <string name="feat_royal_settings_pin_hint">PIN (default 0000)</string>
+    <string name="feat_royal_settings_enabled">Enabled</string>
+    <string name="feat_royal_settings_disabled">Disabled</string>
+    <string name="feat_royal_settings_subtitle_size">Subtitle Size</string>
+    <string name="feat_royal_settings_subtitle_color">Text Color</string>
+    <string name="feat_royal_settings_subtitle_bg">Background Color</string>
+
+    <string name="feat_royal_vod_play">Play</string>
+    <string name="feat_royal_vod_resume">Resume</string>
+    <string name="feat_royal_vod_trailer">Trailer</string>
+    <string name="feat_royal_vod_external">External Player</string>
+    <string name="feat_royal_vod_episodes">Seasons &amp; Episodes</string>
+    <string name="feat_royal_vod_cast">Cast</string>
+    <string name="feat_royal_vod_empty_movies">No movies available in current playlist</string>
+    <string name="feat_royal_vod_empty_series">No series available in current playlist</string>
+    <string name="feat_royal_vod_empty_episodes">No episodes found for this series</string>
+    <string name="feat_royal_vod_loading_episodes">Loading episodes…</string>
+    <string name="feat_royal_vod_audio_track">Audio Track</string>
+    <string name="feat_royal_vod_subtitle_track">Subtitle Track</string>
+    <string name="feat_royal_vod_speed">Playback Speed</string>
+    <string name="feat_royal_vod_off">Off</string>
+
+    <string name="feat_royal_search_title">Search</string>
+    <string name="feat_royal_search_placeholder">Search Live, Movies, Series…</string>
+    <string name="feat_royal_search_live">Live Channels</string>
+    <string name="feat_royal_search_empty">No matching results</string>
+
+    <string name="feat_royal_catchup_title">Catch Up</string>
+    <string name="feat_royal_catchup_empty">No catch-up programmes available</string>
+    <string name="feat_royal_sport_title">Sports</string>
+    <string name="feat_royal_categories_title">Categories</string>
+</resources>
